@@ -1,4 +1,32 @@
 {
-  "latest": null,
-  "releases": []
+  "latest": {
+    "version": "0.3.0",
+    "tag": "v0.3.0",
+    "date": "2026-12-09",
+    "page": "https://github.com/AtreshSoma/atreach/releases/tag/v0.3.0",
+    "installers": {
+      "mac-arm64": {
+        "name": "AtReach-0.3.0-mac-arm64.dmg",
+        "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.3.0/AtReach-0.3.0-mac-arm64.dmg",
+        "size": 147090726
+      }
+    },
+    "sumsUrl": "https://github.com/AtreshSoma/atreach/releases/download/v0.3.0/SHA256SUMS.txt"
+  },
+  "releases": [
+    {
+      "version": "0.3.0",
+      "tag": "v0.3.0",
+      "date": "2026-12-09",
+      "page": "https://github.com/AtreshSoma/atreach/releases/tag/v0.3.0",
+      "installers": {
+        "mac-arm64": {
+          "name": "AtReach-0.3.0-mac-arm64.dmg",
+          "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.3.0/AtReach-0.3.0-mac-arm64.dmg",
+          "size": 147090726
+        }
+      },
+      "sumsUrl": "https://github.com/AtreshSoma/atreach/releases/download/v0.3.0/SHA256SUMS.txt"
+    }
+  ]
 }
