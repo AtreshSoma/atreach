@@ -48,7 +48,7 @@ function heroDownloads(platform) {
       mac.replaceWith(soon);
       mac = soon;
       if (hint) {
-        hint.textContent = 'This Mac has an Intel chip. Its version is coming soon; the Mac download below is for Apple silicon.';
+        hint.textContent = 'This Mac has an Intel chip. The Intel version is coming soon; the Mac download on this page is for Apple silicon only.';
         hint.hidden = false;
       }
     }
@@ -88,8 +88,10 @@ async function offerDownload() {
     for (const key of ['os', 'arch', 'version']) main.dataset[key] = link.dataset[key];
     primary.querySelector('[data-os-label]').textContent = OS_LABEL[platform.os];
     if (hint) {
+      const intelReady = Boolean(document.querySelector('.ar-dl-row[data-platform="mac-x64"] a.ar-dl-btn'));
       hint.textContent = platform.os === 'mac'
-        ? (platform.arch === 'x64' ? 'For Macs with an Intel chip.' : 'For Macs with Apple silicon (M1 and later). On an Intel Mac, use the Intel row below.')
+        ? (platform.arch === 'x64' ? 'For Macs with an Intel chip.'
+          : `For Macs with Apple silicon (M1 and later). ${intelReady ? 'On an Intel Mac, use the Intel row below.' : 'The Intel Mac version is coming soon.'}`)
         : 'For Windows 10 and 11, 64-bit.';
     }
     primary.hidden = false;
