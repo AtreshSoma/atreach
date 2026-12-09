@@ -23,13 +23,16 @@ const ELSEWHERE = {
 
 /**
  * The hero's two buttons: this computer's system first and solid. An Intel Mac
- * gets the Intel build when the release has one (its row on the board has the link).
+ * gets the Intel build when the release has one (its row on the board has the
+ * link); when it has none yet, the Mac button says so instead of offering an
+ * Apple silicon build that will not open there.
  */
 function heroDownloads(platform) {
   const actions = document.querySelector('.ar-hero-actions');
   if (!actions) return;
-  const mac = actions.querySelector('[data-os="mac"]');
+  let mac = actions.querySelector('[data-os="mac"]');
   const win = actions.querySelector('[data-os="windows"]');
+  const hint = document.querySelector('[data-hero-hint]');
   if (platform.os === 'mac' && platform.arch === 'x64' && mac instanceof HTMLAnchorElement && mac.dataset.arch !== 'x64') {
     const intel = document.querySelector('.ar-dl-row[data-platform="mac-x64"] a.ar-dl-btn');
     if (intel instanceof HTMLAnchorElement) {
@@ -37,6 +40,17 @@ function heroDownloads(platform) {
       Object.assign(mac.dataset, { platform: 'mac-x64', arch: 'x64' });
       const said = mac.querySelector('.ar-sr');
       if (said) said.textContent = `, version ${intel.dataset.version}, Intel`;
+    } else {
+      const soon = document.createElement('span');
+      soon.className = 'ar-hero-dl is-soon';
+      soon.dataset.os = 'mac';
+      soon.innerHTML = '<span>Intel Mac</span><span class="ar-hero-soon">Coming soon</span>';
+      mac.replaceWith(soon);
+      mac = soon;
+      if (hint) {
+        hint.textContent = 'This Mac has an Intel chip. Its version is coming soon; the Mac download below is for Apple silicon.';
+        hint.hidden = false;
+      }
     }
   }
   const mine = platform.os === 'mac' ? mac : platform.os === 'windows' ? win : null;
@@ -47,7 +61,6 @@ function heroDownloads(platform) {
   if (solid || mine || platform.os === 'ios' || platform.os === 'android') {
     for (const button of [mac, win]) button?.classList.toggle('ex-btn-solid', button === solid);
   }
-  const hint = document.querySelector('[data-hero-hint]');
   if (hint && ELSEWHERE[platform.os]) {
     hint.textContent = ELSEWHERE[platform.os];
     hint.hidden = false;
