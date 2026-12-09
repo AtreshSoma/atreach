@@ -1,4 +1,4 @@
-# At Reach — Your Job Agent
+# At Reach — Your AI Job Agent
 
 The website and downloads for **At Reach**, a job search agent that runs on your
 own computer: it finds postings that fit you, tailors your resume to each one
