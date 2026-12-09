@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Privacy · At Reach</title>
+<meta name="description" content="What At Reach and its website collect, and what they never do. The app keeps your data on your own computer.">
+<link rel="canonical" href="https://atreshsoma.github.io/atreach/privacy.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<script src="assets/explore/theme.js"></script>
+<link rel="stylesheet" href="assets/explore/tokens.css">
+<link rel="stylesheet" href="assets/explore/explore.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="ex">
+<a class="ex-skip" href="#main">Skip to main content</a>
+<header class="ar-doc-top">
+  <a class="ex-brand" href="./" aria-label="At Reach home">
+    <svg class="ex-brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M15 55 L27.5 21.2 M49 55 L36.5 21.2" stroke-width="7.5"/><path d="M20.4 40.5 H43.6" stroke-width="5"/></g><circle cx="32" cy="10.6" r="4.8" fill="#EF4C3C"/></svg>
+    <span class="ex-brand-name">At Reach</span>
+  </a>
+  <a class="ex-btn ex-btn-sm" href="./#download">Download</a>
+</header>
+
+<main id="main" class="ar-doc" tabindex="-1">
+  <h1>Privacy</h1>
+  <p class="ar-updated">Last updated 8 December 2026</p>
+
+  <p>At Reach is a job search app that runs on your own computer. This page explains what the app and this website collect, where it goes, and how to stop it. In short: <b>the app keeps your data on your computer, and there is no At Reach account or server holding it.</b></p>
+
+  <h2 id="app">The app</h2>
+  <p>Your profile, resume, cover letters, the jobs it finds, your decisions and your history are stored in a folder on your computer and nowhere else. At Reach has no account, no sign-in and no telemetry: it does not report how you use it.</p>
+  <p>To do its work, the app connects to these places, and only these:</p>
+  <ul>
+    <li><b>Job boards and employers' career sites</b>, to read their public postings. They see a request from your computer, as they would if you visited them in a browser.</li>
+    <li><b>Adzuna or Jooble</b>, only if you add your own key for them. Your search terms go to them under their terms.</li>
+    <li><b>An AI provider</b>, only if you switch on an AI feature (they are all off at first) and choose a provider. What each feature sends is listed in the app's security notes. Your name, email address, phone number and profile links are removed before anything is sent, and your screening answers and salary expectations are never sent. A local provider, such as Ollama, keeps all of it on your computer.</li>
+    <li><b>Your email inbox</b>, only if you connect it, to find replies about applications you submitted. The app reads; it never sends, moves or marks mail.</li>
+    <li><b>An employer's application form</b>, when you ask At Reach to fill one in. It opens in a browser on your computer, and what you submit goes to that employer under their privacy policy.</li>
+    <li><b>GitHub</b>, a little after the app opens, to see whether a newer version has been published. GitHub sees your IP address and that the request comes from At Reach. To turn this off, set <code>AT_REACH_UPDATE_CHECK=off</code>.</li>
+  </ul>
+  <p>Uninstalling the app does not delete your data folder. The <a href="./#faq">questions on the home page</a> say where it is, so you can delete it.</p>
+
+  <h2 id="website">This website</h2>
+  <p>This site is hosted by GitHub Pages, and installers are downloaded from GitHub Releases. GitHub processes your IP address to serve them and keep them secure, under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>, and counts how many times each installer is downloaded. The site uses no cookies, no advertising and no third-party scripts. Its fonts and scripts are served from this site.</p>
+
+  <h3 id="analytics">Visit and download counts</h3>
+  <p data-analytics-state>When counting is switched on, the site records a few facts about each visit, so its author can see how people find At Reach and whether they download it:</p>
+  <table>
+    <thead><tr><th scope="col">Recorded</th><th scope="col">Not recorded</th></tr></thead>
+    <tbody>
+      <tr><td>The kind of event: a page view, a download click, how far down the page you read, a click on the email or LinkedIn link</td><td>Cookies of any kind</td></tr>
+      <tr><td>A random visitor ID made in your browser and kept in its local storage, so a return visit can be told from a first one, and a visit ID</td><td>Your IP address, in our records</td></tr>
+      <tr><td>The page, the name of the site that linked here (not its full address) and any <code>utm_</code> campaign tags in the link</td><td>Browser fingerprints, or anything that follows you to other sites</td></tr>
+      <tr><td>Your operating system, device class (phone, tablet or computer), browser language and time zone</td><td>Your name or email, unless you write them in the feedback form</td></tr>
+      <tr><td>Which installer you chose, and the time</td><td>Anything inside the app</td></tr>
+    </tbody>
+  </table>
+  <p>These records are kept in a private database hosted by Supabase, which only the author can read. Supabase keeps short-lived request logs of its own, as any web service does. Detailed records are deleted after 13 months.</p>
+  <p><b>Nothing is recorded</b> if your browser sends Do Not Track or Global Privacy Control, or if you turn counting off here. Turning it off also deletes the visitor ID from this browser.</p>
+  <p class="ar-optout" data-optout hidden><button type="button" class="ex-btn ex-btn-sm" data-optout-button>Turn off counting in this browser</button> <span data-optout-status role="status" aria-live="polite"></span></p>
+
+  <h3 id="feedback">The feedback form</h3>
+  <p>If you send a note, your message is stored with the name and email address you chose to give, both optional, and the visitor ID if counting is on. They are used only to read your note and reply to it. Notes are deleted within 24 months, or sooner if you ask.</p>
+
+  <h2 id="rights">Your choices</h2>
+  <p>To ask what is held about you, or to have your feedback deleted, write to <a href="mailto:atresh.somayajula@gmail.com?subject=At%20Reach%20privacy">atresh.somayajula@gmail.com</a>. Visit records carry no name, so they can only be found by the visitor ID in your browser's storage (<code>ar-visitor</code>); turning counting off deletes it. At Reach is not meant for children under 16.</p>
+
+  <h2 id="changes">Changes</h2>
+  <p>If this policy changes, the date at the top changes with it, and the release notes will say so.</p>
+  <p><a href="./">Back to At Reach</a> · <a href="terms.html">Terms</a></p>
+</main>
+<script src="assets/config.js"></script>
+<script type="module" src="assets/privacy.js"></script>
+</body>
+</html>

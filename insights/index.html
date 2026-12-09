@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- At Reach insights: the owner's private view of visits and downloads.
+     Not linked from the site and not indexed. Its data is readable only by a
+     signed-in owner (site/analytics/schema.sql, public.insights). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Insights · At Reach</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<script src="../assets/explore/theme.js"></script>
+<link rel="stylesheet" href="../assets/explore/tokens.css">
+<link rel="stylesheet" href="../assets/explore/explore.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="ex">
+<header class="ar-doc-top">
+  <a class="ex-brand" href="../" aria-label="At Reach insights, back to the website">
+    <svg class="ex-brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M15 55 L27.5 21.2 M49 55 L36.5 21.2" stroke-width="7.5"/><path d="M20.4 40.5 H43.6" stroke-width="5"/></g><circle cx="32" cy="10.6" r="4.8" fill="#EF4C3C"/></svg>
+    <span class="ex-brand-name">At Reach insights</span>
+  </a>
+  <button type="button" class="ex-btn ex-btn-sm" data-signout hidden>Sign out</button>
+</header>
+
+<main id="main" class="ar-doc ar-insights" tabindex="-1">
+  <section data-view="off" hidden aria-labelledby="offTitle">
+    <h1 id="offTitle">Insights</h1>
+    <p>Visitor analytics is not switched on for this site, so nothing about visitors is recorded. Installer downloads still come from GitHub's public release counts.</p>
+    <section class="ar-in-block" aria-labelledby="ghOffTitle">
+      <h2 id="ghOffTitle">Installer downloads (GitHub, all time)</h2>
+      <div data-github><p class="ar-small">Loading…</p></div>
+    </section>
+  </section>
+
+  <section data-view="signin" hidden aria-labelledby="signinTitle">
+    <h1 id="signinTitle">Insights</h1>
+    <p>For the site's owner. Sign in with the email address listed as an admin; a one-time code is sent to it.</p>
+    <form class="ar-feedback" data-step="email" novalidate>
+      <div class="ar-field"><label for="inEmail">Email</label><input id="inEmail" name="email" type="email" autocomplete="email" required></div>
+      <button type="submit" class="ex-btn ex-btn-solid">Send code</button>
+    </form>
+    <form class="ar-feedback" data-step="code" hidden novalidate>
+      <div class="ar-field"><label for="inCode">Code from the email</label><input id="inCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required></div>
+      <button type="submit" class="ex-btn ex-btn-solid">Sign in</button>
+    </form>
+    <p class="ar-feedback-status" data-status role="status" aria-live="polite"></p>
+  </section>
+
+  <section data-view="data" hidden aria-labelledby="dataTitle">
+    <div class="ar-in-head">
+      <h1 id="dataTitle">Insights</h1>
+      <label class="ar-in-range">Period
+        <select data-days>
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="365">Last 12 months</option>
+        </select>
+      </label>
+    </div>
+    <p class="ar-feedback-status" data-data-status role="status" aria-live="polite"></p>
+    <div class="ar-tiles" data-tiles></div>
+    <section class="ar-in-block" aria-labelledby="dailyTitle">
+      <h2 id="dailyTitle">Visitors a day</h2>
+      <div class="ar-chart" data-chart></div>
+      <details><summary>As a table</summary><div data-daily-table></div></details>
+    </section>
+    <div class="ar-in-grid" data-tables></div>
+    <section class="ar-in-block" aria-labelledby="ghTitle">
+      <h2 id="ghTitle">Installer downloads (GitHub, all time)</h2>
+      <div data-github><p class="ar-small">Loading…</p></div>
+    </section>
+    <section class="ar-in-block" aria-labelledby="fbTitle">
+      <h2 id="fbTitle">Feedback</h2>
+      <div data-feedback></div>
+    </section>
+  </section>
+</main>
+<script src="../assets/config.js"></script>
+<script type="module" src="../assets/insights.js"></script>
+</body>
+</html>

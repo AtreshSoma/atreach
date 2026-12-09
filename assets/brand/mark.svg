@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="At Reach">
+  <!-- The At Reach mark. Two strokes of an A rise toward a point they stop
+       just short of: the work climbs, the last step is yours. The point is
+       the product's signal red, its colour for a decision only you make.
+       The crossbar sits where a split-flap tile hinges. -->
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M15 55 L27.5 21.2 M49 55 L36.5 21.2" stroke-width="7.5"/>
+    <path d="M20.4 40.5 H43.6" stroke-width="5"/>
+  </g>
+  <circle cx="32" cy="10.6" r="4.8" fill="#EF4C3C"/>
+</svg>

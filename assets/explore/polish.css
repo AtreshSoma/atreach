@@ -1,0 +1,91 @@
+/* Hallmark · finish layer over "Signal" · tokens: tokens.css */
+/*
+ * Explore At Reach: finish.
+ *
+ * The craft over the Overview's choreography (js/polish.js): headings that
+ * rise out of their masks, the light that follows the pointer across the
+ * board, the progress hairline, and buttons that fill as they are pointed at.
+ * Plus the one fix to the opening: nothing of the page shows before the
+ * script has built it.
+ *
+ * Every rule here is an addition. Remove this file and the page is exactly
+ * the page it was, which is also what a reader who prefers reduced motion
+ * gets.
+ */
+
+/* ───────────────────────── the first frame ───────────────────────── */
+
+/*
+ * The Overview is built by script. Until it is, the window shows only the
+ * ground the opening is on: not the header over an empty page, and not the
+ * footer standing at the top of it. theme.js marks the document as
+ * scripted (data-js) and names the view, before the first paint; without
+ * script none of this applies and the page shows its noscript text.
+ */
+html[data-js]:not([data-ready]) :is(.ex-top, .ex-main, .ex-foot, .ex-progress) { visibility: hidden; animation: ex-unhide 0s linear 2.5s forwards; }
+/* If the script failed before it could build the page, the page shows anyway. */
+@keyframes ex-unhide { to { visibility: visible; } }
+html[data-js][data-page="overview"]:not([data-ready]),
+html[data-js][data-page="overview"]:not([data-ready]) body { background: oklch(12.5% 0.016 265); }
+
+/* ───────────────────────── headings out of their masks ───────────────────────── */
+
+/* Each word in a mask of its own. The padding keeps descenders inside it; the margin gives the room back. */
+.ex-sw { display: inline-block; overflow: clip; vertical-align: top; padding-block: .08em .14em; margin-block: -.08em -.14em; }
+.ex-sw-in { display: inline-block; transform-origin: 0 100%; }
+
+/* ───────────────────────── the board's light ───────────────────────── */
+
+/* A low light the colour of the Find line, resting top-right, following the pointer when there is one. */
+.ex-overview > .ex-hero { isolation: isolate; }
+.ex-overview > .ex-hero > * { position: relative; }
+.ex-overview > .ex-hero::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(42rem circle at var(--mx, 78%) var(--my, 18%), color-mix(in oklab, var(--line-find) 22%, transparent), transparent 68%),
+    radial-gradient(60rem circle at 10% 110%, color-mix(in oklab, var(--signal) 9%, transparent), transparent 70%);
+  opacity: .75; transition: opacity 700ms var(--ease-out);
+}
+.ex-overview > .ex-hero[data-lit]::before { opacity: 1; }
+
+/* ───────────────────────── progress ───────────────────────── */
+
+/*
+ * A hairline across the top of the window, as far as the page has come. It is
+ * driven by the scroll itself (a scroll timeline), so it costs no script and
+ * runs off the main thread. Where the browser has no scroll timelines it is
+ * simply not shown.
+ */
+.ex-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ex-progress {
+      display: block; position: fixed; left: 0; right: 0; top: 0; z-index: 45; height: 2px; pointer-events: none;
+      background: var(--signal); transform-origin: left center;
+      animation: ex-progress linear both; animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes ex-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ───────────────────────── buttons that fill ───────────────────────── */
+
+/*
+ * The page's own buttons (not the header's quiet way out) fill from below as
+ * they are pointed at, in the same colour their hover always had, and their
+ * arrow leaves to the right and comes back from the left.
+ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ex-main .ex-btn { position: relative; isolation: isolate; overflow: hidden; }
+  .ex-main .ex-btn::before {
+    content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: inherit;
+    background: var(--color-ink); transform: translateY(102%); transition: transform 520ms var(--ease-out);
+  }
+  .ex-main .ex-btn-solid::before { background: var(--line-find-ink); }
+  :root[data-theme="dark"] .ex-main .ex-btn-solid::before { background: var(--line-find); }
+  .ex-main .ex-btn:hover { background: transparent; }
+  .ex-main .ex-btn-solid:hover { background: var(--color-ink); }
+  .ex-main .ex-btn:hover::before { transform: translateY(0); }
+  .ex-main .ex-btn:hover .ex-ic-arrow { animation: ex-arrow 560ms var(--ease-out) both; }
+}
+@keyframes ex-arrow { 45% { transform: translateX(14px); opacity: 0; } 46% { transform: translateX(-14px); opacity: 0; } 100% { transform: translateX(3px); opacity: 1; } }

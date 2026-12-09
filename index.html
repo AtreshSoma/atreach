@@ -1,0 +1,354 @@
+<!doctype html>
+<!-- At Reach: the public website. Built by scripts/site/build.mjs, which fills
+     in the double-braced values, writes the download board from the published GitHub
+     releases, and copies the Explore story from the app. -->
+<html lang="en" data-context="site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>At Reach — Your Job Agent</title>
+<meta name="description" content="At Reach finds the jobs, scores every posting against your profile, tailors your resume and fills in the application, all on your own computer. You make the call. Free for macOS and Windows.">
+<link rel="canonical" href="https://atreshsoma.github.io/atreach/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="At Reach">
+<meta property="og:title" content="At Reach — Your Job Agent">
+<meta property="og:description" content="All the work. Your call. At Reach searches, scores, tailors and fills, on your own computer, and nothing goes out until you say so.">
+<meta property="og:url" content="https://atreshsoma.github.io/atreach/">
+<meta property="og:image" content="https://atreshsoma.github.io/atreach/assets/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="At Reach — Your Job Agent. All the work. Your call.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/shots/today-960.webp 960w, assets/shots/today-1440.webp 1440w, assets/shots/today-1920.webp 1920w" imagesizes="(min-width: 1240px) 52vw, 92vw" fetchpriority="high">
+<script src="assets/explore/theme.js"></script>
+<link rel="stylesheet" href="assets/explore/tokens.css">
+<link rel="stylesheet" href="assets/explore/explore.css">
+<link rel="stylesheet" href="assets/explore/scenes.css">
+<link rel="stylesheet" href="assets/explore/launch.css">
+<link rel="stylesheet" href="assets/explore/polish.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "At Reach",
+  "alternateName": "At Reach — Your Job Agent",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "macOS 12 or later, Windows 10 or 11",
+  "description": "A job search agent that runs on your own computer: it finds postings, scores them against your profile, tailors your resume and fills in applications, and never submits without you.",
+  "url": "https://atreshsoma.github.io/atreach/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Atresh Somayajula"
+  }
+}</script>
+</head>
+<body class="ex">
+
+<a class="ex-skip" href="#main">Skip to main content</a>
+
+<header class="ex-top" data-ground="ivory">
+  <div class="ex-top-start">
+    <a class="ex-brand" href="#top" aria-label="At Reach, back to the top">
+      <svg class="ex-brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M15 55 L27.5 21.2 M49 55 L36.5 21.2" stroke-width="7.5"/><path d="M20.4 40.5 H43.6" stroke-width="5"/></g><circle cx="32" cy="10.6" r="4.8" fill="#EF4C3C"/></svg>
+      <span class="ex-brand-name">At Reach</span>
+    </a>
+    <nav class="ar-nav" aria-label="Site">
+      <a href="#/overview/discover">How it works</a>
+      <a href="#download">Download</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+  <div class="ex-top-actions">
+    <button type="button" class="ex-iconbtn theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="ex-btn ex-btn-sm ar-top-download" href="#download" data-download="header">Download</a>
+  </div>
+</header>
+
+<div class="ex-progress" aria-hidden="true"></div>
+
+<main id="main" class="ex-main" tabindex="-1">
+  <!-- ─────────────── Hero: what it is, and the two downloads ─────────────── -->
+  <section id="top" class="ar-hero" data-site-section data-ground="ivory" aria-labelledby="heroHeading">
+    <div class="ar-hero-grid">
+      <div class="ar-hero-copy">
+        <p class="ar-eyebrow">At Reach · Your job agent</p>
+        <h1 id="heroHeading" class="ar-hero-title">Your job search, handled up to the Submit button.</h1>
+        <p class="ar-hero-lede">At Reach finds the postings that fit you, tailors your resume to each one and fills in the application, on your own computer. You read it over and press Submit.</p>
+        <div class="ar-hero-actions">
+          <span class="ar-hero-dl is-soon" data-os="mac"><span>macOS</span><span class="ar-hero-soon">Coming soon</span></span>
+          <span class="ar-hero-dl is-soon" data-os="windows"><span>Windows</span><span class="ar-hero-soon">Coming soon</span></span>
+        </div>
+        <p class="ar-hero-meta">macOS 12 or later · Windows 10 and 11 · Free, no account</p>
+        <p class="ar-hero-hint" data-hero-hint hidden></p>
+      </div>
+      <div class="ar-hero-shot">
+        <img src="assets/shots/today-960.webp"
+             srcset="assets/shots/today-960.webp 960w, assets/shots/today-1440.webp 1440w, assets/shots/today-1920.webp 1920w"
+             sizes="(min-width: 1240px) 52vw, 92vw" width="1920" height="1360" fetchpriority="high" decoding="async"
+             alt="The At Reach dashboard on its Today page. One application, Senior Data Engineer at Relecloud with an excellent fit of 93, is filled in and waiting for you to review it and click Submit. Below it, three more strong matches wait for a decision.">
+      </div>
+    </div>
+  </section>
+
+  <div id="viewOverview" class="ex-view ex-overview"></div>
+
+  <noscript>
+    <p class="ex-noscript">The story of how At Reach works needs JavaScript. Everything else on this page, including the downloads, works without it.</p>
+  </noscript>
+
+  <!-- ─────────────── Download ─────────────── -->
+  <section id="download" class="ar-section ar-download" data-site-section data-ground="ink" aria-labelledby="downloadTitle">
+    <div class="ar-wrap">
+      <p class="ar-eyebrow">Download</p>
+      <h2 id="downloadTitle" class="ar-title">Ready when you are.</h2>
+      <p class="ar-lede">At Reach is free. Install it, open it, and press <b>Find jobs</b>. There is no account and nothing to sign up for.</p>
+
+      <div class="ar-dl-primary" data-has-release="false" hidden>
+        <a class="ex-btn ex-btn-solid ar-dl-main" href="#download" data-download="primary"><span>Download for <span data-os-label>your computer</span></span></a>
+        <p class="ar-dl-hint" data-os-hint></p>
+      </div>
+
+      <div class="ar-board">
+        <div class="ar-board-head" aria-hidden="true"><span>Platform</span><span>For</span><span>File</span><span></span></div>
+        <p class="ar-dl-version">The first public release is on its way. This board lists an installer only once it has been built, tested and published.</p>
+    <ol class="ar-dl-board" aria-label="Installers">
+      <li class="ar-dl-row" data-platform="mac-arm64" data-os="mac" data-arch="arm64">
+        <span class="ar-dl-os">macOS</span>
+        <span class="ar-dl-detail">Apple silicon (M1 and later)</span>
+        <span class="ar-dl-file">—</span>
+        <span class="ar-dl-status">Boarding soon</span>
+        
+      </li>
+      <li class="ar-dl-row" data-platform="mac-x64" data-os="mac" data-arch="x64">
+        <span class="ar-dl-os">macOS</span>
+        <span class="ar-dl-detail">Intel</span>
+        <span class="ar-dl-file">—</span>
+        <span class="ar-dl-status">Boarding soon</span>
+        
+      </li>
+      <li class="ar-dl-row" data-platform="win-x64" data-os="windows" data-arch="x64">
+        <span class="ar-dl-os">Windows</span>
+        <span class="ar-dl-detail">Windows 10 and 11, 64-bit</span>
+        <span class="ar-dl-file">—</span>
+        <span class="ar-dl-status">Boarding soon</span>
+        
+      </li>
+    </ol>
+      </div>
+
+      <div class="ar-dl-grid">
+        <section aria-labelledby="reqTitle">
+          <h3 id="reqTitle">System requirements</h3>
+          <dl class="ar-facts">
+            <dt>macOS</dt><dd>macOS 12 Monterey or later, on Apple silicon or Intel</dd>
+            <dt>Windows</dt><dd>Windows 10 or 11, 64-bit</dd>
+            <dt>Space</dt><dd>4 GB of memory and about 700 MB of disk</dd>
+            <dt>Browser</dt><dd>Google Chrome or Microsoft Edge, for filling in applications (Edge comes with Windows)</dd>
+            <dt>Network</dt><dd>An internet connection to search the job boards</dd>
+          </dl>
+        </section>
+        <section aria-labelledby="installTitle">
+          <h3 id="installTitle">Install in three steps</h3>
+          <div class="ar-install">
+            <div data-os-steps="mac">
+              <h4>On a Mac</h4>
+              <ol>
+                <li>Open the <code>.dmg</code> and drag <b>At Reach</b> into Applications.</li>
+                <li>Open it. The first time, macOS says it cannot check the developer, because this release is not notarized by Apple yet. Open <b>System Settings › Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</li>
+                <li>Fill in your profile, add your resume, press <b>Find jobs</b>.</li>
+              </ol>
+            </div>
+            <div data-os-steps="windows">
+              <h4>On Windows</h4>
+              <ol>
+                <li>Run the installer and choose where to install.</li>
+                <li>If Windows SmartScreen appears, choose <b>More info › Run anyway</b>. This release is not code-signed yet.</li>
+                <li>Fill in your profile, add your resume, press <b>Find jobs</b>.</li>
+              </ol>
+            </div>
+          </div>
+          <p class="ar-small">Check a download against the SHA-256 on the board: <code>shasum -a 256 &lt;file&gt;</code> on a Mac, <code>Get-FileHash &lt;file&gt;</code> in PowerShell.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── Release notes ─────────────── -->
+  <section id="releases" class="ar-section ar-releases" data-site-section aria-labelledby="releasesTitle">
+    <div class="ar-wrap">
+      <p class="ar-eyebrow">Release notes</p>
+      <h2 id="releasesTitle" class="ar-title">What is new.</h2>
+      <div class="ar-notes">
+      <article class="ar-note-entry">
+        <header><h3>Version 0.3.0</h3><time datetime="2026-12-08">2026-12-08</time></header>
+        <p>JobAgent is now At Reach, your job agent: a new name and mark, a desktop app for macOS and Windows that tells you when a new version is out, and a website.</p>
+        <details><summary>What changed</summary><h4>New</h4><ul><li>A new name, At Reach, and a new mark: two strokes of an A that reach for a red point. The red is the colour the app already uses for the decisions only you make.</li><li>The desktop app checks for a newer published version a little after it opens, and offers a link to download it. Turn this off with AT_REACH_UPDATE_CHECK=off.</li><li>Help in the desktop app links to the website, its release notes, a way to send feedback and the privacy policy.</li><li>The browser extension has its own icon.</li></ul><h4>Improvements</h4><ul><li>Your jobs, profile, saved keys and settings carry over unchanged. Commands, settings and export files keep their names.</li><li>The desktop app refuses every browser permission except copying to the clipboard, and an installed copy has no developer tools menu. Email links open your mail program.</li><li>A job found through Adzuna carries an Adzuna credit that links to its site, as Adzuna asks of apps that show its listings.</li></ul></details>
+      </article>
+      <article class="ar-note-entry">
+        <header><h3>Update</h3><time datetime="2026-12-07">2026-12-07</time></header>
+        <p>Roles with a vague job-grade title are judged by what their description says they are, and a search that only saw part of a job board now says so.</p>
+        <details><summary>What changed</summary><h4>New</h4><ul><li>Find jobs now searches 20 more pharma and biotech employers, most in central New Jersey: Otsuka, Novo Nordisk, Genmab, Integra LifeSciences, Sandoz, Kyowa Kirin, Sun Pharma, Bayer, Organon, Teva, Bausch Health, Legend Biotech, PTC Therapeutics, Eisai, Shionogi, Incyte, Catalent, Fortrea, Syneos Health and CSL Behring.</li></ul><h4>Improvements</h4><ul><li>When a title is only a job grade, such as &quot;Senior Manager, IT Engineer III&quot;, the score reads the role from the description&#39;s opening sentence. The explanation shows the role it read.</li><li>A plain &quot;Manager&quot; title whose full description names no direct reports or people leadership loses half the people-manager points, not all of them. Director, VP, Head of and similar titles keep the full penalty.</li><li>Adzuna and Jooble searches now say how many matches they read and how many they never saw, for example the newest 100 of 6,451.</li></ul></details>
+      </article>
+      <article class="ar-note-entry">
+        <header><h3>Update</h3><time datetime="2026-12-03">2026-12-03</time></header>
+        <p>Clear Today from the keyboard, calmer cards that name a posting&#39;s conditions, watch alerts that no longer go missing, and windows that fit a phone.</p>
+        <details><summary>What changed</summary><h4>New</h4><ul><li>Keyboard triage on Today: ↑ ↓ or J K to move, S E R to shortlist, archive or reject (with Undo). Focus moves to the next card.</li><li>Watch can alert for stronger matches only: --min-tier=apply or --min-tier=priority.</li></ul><h4>Improvements</h4><ul><li>Today&#39;s cards show only what sets each one apart, and their buttons name the next step.</li><li>A possible fit offers Shortlist and Reject; Auto-fill comes once it is shortlisted.</li><li>A Today card names a condition its posting states, such as travel or fully onsite. Point at it to read the posting&#39;s own sentence.</li><li>Explore JobAgent now shows what JobAgent does for you, without the technical tour.</li><li>Job histories stay lean: repeated score explanations older than 30 days are trimmed, and each job keeps its latest.</li></ul><h4>Fixes</h4><ul><li>Reports, System health, Data quality and the Resume library fit a phone screen.</li><li>Long pay details, the profile initials and the Applications offer-rate wording display correctly.</li><li>Watch now alerts a posting that becomes a strong match when a later cycle reads its description, and one a failed cycle had already saved. Before, it stayed silent about both.</li><li>Set your timezone in your application profile. Follow-up reminders and the daily count use it, or this computer&#39;s when none is set, so a reminder no longer arrives the evening before it is due.</li><li>Required years are read correctly when a posting lists its required and preferred experience in one paragraph.</li><li>Shortlist, archive and reject are saved together with their history, so an interrupted click cannot leave one without the other.</li><li>Follow-up alerts are remembered for each profile, so one person&#39;s sent reminder no longer silences another&#39;s.</li><li>Only the extension and this dashboard&#39;s own page can pair the extension, not another app running on this computer.</li></ul></details>
+      </article>
+      </div>
+      <p class="ar-small"><a href="https://github.com/AtreshSoma/atreach/releases">Every release, with its installers and checksums</a></p>
+    </div>
+  </section>
+
+  <!-- ─────────────── Questions ─────────────── -->
+  <section id="faq" class="ar-section ar-faq" data-site-section aria-labelledby="faqTitle">
+    <div class="ar-wrap ar-split">
+      <div>
+        <p class="ar-eyebrow">Questions</p>
+        <h2 id="faqTitle" class="ar-title">Before you install.</h2>
+      </div>
+      <div class="ar-qa">
+        <details>
+          <summary>Does it apply to jobs for me?</summary>
+          <p>It does everything up to the last click. At Reach finds postings, scores them, tailors your resume and cover letter, and fills in the application form in a real browser. Then it stops. You read what it filled in and you press Submit. Nothing is sent to an employer without you.</p>
+        </details>
+        <details>
+          <summary>Where does my data go?</summary>
+          <p>It stays on your computer: your profile, your resume, the jobs and your history. To search, At Reach asks public job boards and employers' career sites for their postings. Optional AI features are off until you switch them on, and they never receive your name or contact details. There is no At Reach account and no At Reach server holding your data. See the <a href="privacy.html">privacy policy</a>.</p>
+        </details>
+        <details>
+          <summary>Which job sites does it search?</summary>
+          <p>Employers' own career sites and the public job boards behind them, such as Greenhouse, Lever, Ashby, Workday, SmartRecruiters and iCIMS, plus cross-company search. Adzuna and Jooble can be added with a free key of your own. It does not log in to, or scrape, LinkedIn or Indeed. You can add any public posting by its link.</p>
+        </details>
+        <details>
+          <summary>Does it work for my field?</summary>
+          <p>It is not just for software. Search profiles cover about 26 kinds of work, from nursing and teaching to finance, regulatory affairs and sales. It separates what you have done, read from your resume, from what you want next, which you tell it.</p>
+        </details>
+        <details>
+          <summary>Will it make things up on my resume?</summary>
+          <p>No. It reorders and emphasizes what your resume already says, keeps it to two pages, and never adds a skill, title or claim you do not have. Questions about visas, sponsorship or the law are never guessed. They come back to you.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Nothing. There is no subscription, no trial and no ads.</p>
+        </details>
+        <details>
+          <summary>Why does my computer warn me when I open it?</summary>
+          <p>Apple and Microsoft show a warning for apps that are not yet signed with a paid developer certificate. This release is not signed yet. The steps above open it safely, and you can check each download against its SHA-256 checksum first.</p>
+        </details>
+        <details>
+          <summary>How do I update it?</summary>
+          <p>A little after it opens, At Reach checks for a newer published version and offers a link to download it. Install the new version over the old one. Your jobs, profile and settings stay where they are. Every earlier version stays available on the <a href="https://github.com/AtreshSoma/atreach/releases">releases page</a> if you ever need to go back.</p>
+        </details>
+        <details>
+          <summary>How do I uninstall it and remove my data?</summary>
+          <p><b>Mac:</b> drag At Reach from Applications to the Trash. Your data is in <code>~/Library/Application Support/At Reach</code>; delete that folder to remove it too. <b>Windows:</b> uninstall it from Settings › Apps. Your data is in <code>%APPDATA%\At Reach</code>; delete that folder to remove it too. If you first installed it when it was called JobAgent, your data stayed in the <code>JobAgent</code> folder beside it instead.</p>
+        </details>
+        <details>
+          <summary>Can I use it with a keyboard or a screen reader?</summary>
+          <p>Yes. Every control is reachable from the keyboard, controls are labelled for screen readers, and the app and this site respect your system's reduced-motion setting. If something gets in your way, please <a href="#note">tell me</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── A note ─────────────── -->
+  <section id="note" class="ar-section ar-note" data-site-section aria-labelledby="noteTitle">
+    <div class="ar-wrap ar-split">
+      <div>
+        <p class="ar-eyebrow">A note</p>
+        <h2 id="noteTitle" class="ar-title">Why I built it.</h2>
+      </div>
+      <div>
+        <blockquote class="ar-quote">
+          <p>I built At Reach with a simple goal: to make the job search journey a little easier, smarter, and more meaningful. It&rsquo;s not perfect, and it&rsquo;s continually evolving, but I hope it helps you focus more on opportunities and less on the process of finding them.</p>
+          <p>Your feedback is always welcome.</p>
+        </blockquote>
+        <p class="ar-sign"><span class="ar-sign-name">Atresh Somayajula</span><span class="ar-sign-role">Creator of At Reach</span></p>
+        <p class="ar-reach">
+          <a href="mailto:atresh.somayajula@gmail.com?subject=At%20Reach%20feedback" data-contact="email">Write to me</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/atresh" rel="noopener" data-contact="linkedin">Connect on LinkedIn</a>
+        </p>
+
+        <form class="ar-feedback" data-feedback-enabled="false" hidden novalidate aria-labelledby="feedbackTitle">
+          <h3 id="feedbackTitle">Or leave a note here</h3>
+          <div class="ar-field">
+            <label for="fbMessage">Message</label>
+            <textarea id="fbMessage" name="message" rows="4" maxlength="2000" required></textarea>
+          </div>
+          <div class="ar-field-row">
+            <div class="ar-field">
+              <label for="fbName">Name <span class="ar-optional">optional</span></label>
+              <input id="fbName" name="name" maxlength="100" autocomplete="name">
+            </div>
+            <div class="ar-field">
+              <label for="fbEmail">Email <span class="ar-optional">optional, if you would like a reply</span></label>
+              <input id="fbEmail" name="email" type="email" maxlength="200" autocomplete="email">
+            </div>
+          </div>
+          <!-- Left empty by people; filled by bots. -->
+          <div class="ar-trap" aria-hidden="true"><label for="fbWebsite">Website</label><input id="fbWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="ar-small">Your name and email are optional and are used only to reply to you. See the <a href="privacy.html#feedback">privacy policy</a>.</p>
+          <button type="submit" class="ex-btn ex-btn-solid">Send</button>
+          <p class="ar-feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ex-foot ar-foot" id="contact">
+  <div class="ar-foot-brand">
+    <svg class="ar-foot-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M15 55 L27.5 21.2 M49 55 L36.5 21.2" stroke-width="7.5"/><path d="M20.4 40.5 H43.6" stroke-width="5"/></g><circle cx="32" cy="10.6" r="4.8" fill="#EF4C3C"/></svg>
+    <p class="ex-foot-line">At Reach<span class="ar-foot-tag">Your Job Agent</span></p>
+  </div>
+  <p class="ar-foot-says">Nothing is submitted without you.</p>
+
+  <ul class="ar-social" aria-label="Contact">
+    <li><a href="https://www.linkedin.com/in/atresh" rel="noopener" data-contact="linkedin" aria-label="Atresh Somayajula on LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.56h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.04c0-1.2-.02-2.75-1.68-2.75-1.68 0-1.94 1.31-1.94 2.66V21h-4z"/></svg>
+    </a></li>
+    <li><a href="mailto:atresh.somayajula@gmail.com?subject=At%20Reach" data-contact="email" aria-label="Email Atresh Somayajula" title="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ar-stroke"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+    </a></li>
+  </ul>
+
+  <nav class="ar-foot-links" aria-label="More">
+    <a href="#download">Download</a>
+    <a href="#releases">Release notes</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="https://github.com/AtreshSoma/atreach/releases">Releases on GitHub</a>
+  </nav>
+
+  <p class="ex-foot-note">© 2026 Atresh Somayajula. At Reach is not affiliated with, or endorsed by, any employer, job board or applicant tracking system named on this site. The postings, people and resume lines in the story are illustrative. Set in Instrument Serif and Archivo under the SIL Open Font License; motion by GSAP and Lenis (<a href="terms.html#credits">credits</a>).</p>
+  <p class="ex-foot-note" hidden>This site counts visits and downloads without cookies, ads or cross-site tracking. <a href="privacy.html#analytics">How, and how to turn it off</a>.</p>
+</footer>
+
+<script src="assets/config.js"></script>
+<!-- GSAP, ScrollTrigger and Lenis, vendored (credits on the terms page). The page works without them. -->
+<script defer src="assets/vendor/gsap/gsap.min.js"></script>
+<script defer src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+<script defer src="assets/vendor/lenis/lenis.min.js"></script>
+<script type="module" src="assets/explore/js/main.js"></script>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

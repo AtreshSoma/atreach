@@ -1,0 +1,422 @@
+/* Hallmark · macrostructure: bespoke "Departures" (a split-flap board opens the film, a desk fills and is swept, then the held chapter sheets)
+ * tone: launch film, wayfinding · tokens and full stamp: tokens.css
+ * pre-emit critique: P5 H5 E4 S5 R4 V5
+ */
+/*
+ * Explore At Reach: the opening and the close of the Overview.
+ *
+ * scenes.css holds the chapter sheets. This file holds what frames them:
+ *
+ *   1. Bands               full-width sections on a ground of their own
+ *   2. Flaps               the split-flap cell every board on the page is made of
+ *   3. The opening         the headline in flaps, and the departures board
+ *   4. The problem         the confessions, the desk, the sweep, the three ways
+ *   5. Every profession    the facts beside the picker
+ *   6. The score dial      the Score chapter's instrument
+ *   7. Your machine        the closing promise, on drafting blue
+ *   8. Run and close       the line run by hand, and the last red sheet
+ *   9. Held layouts        what a wide window pins (html[data-motion="pinned"])
+ *  10. Narrow screens, reduced motion, the eased scroll
+ *
+ * Every rule describes the finished page; motion.js only plays toward it.
+ * Colours, faces and sizes are tokens (tokens.css).
+ */
+
+/* ───────────────────────── 1. bands ───────────────────────── */
+
+/* A section that runs the full width of the window on its own ground, with its content on the page column. */
+.ex-overview > .ex-band {
+  position: relative; margin-inline: calc(50% - 50vw);
+  padding-inline: var(--col-x);
+  background: var(--color-paper); color: var(--color-ink);
+}
+.ex-band ::selection { background: var(--color-ink); color: var(--color-paper); }
+
+/* ───────────────────────── 2. flaps ───────────────────────── */
+
+/*
+ * One cell: a top half and a bottom half of the same character, split by a
+ * seam. The top half's line is as tall as the cell, so its lower half is cut
+ * off; the bottom half's line has no height, so the character straddles its
+ * top edge and only the lower half shows. Two more halves, edge-on until
+ * flap.js turns them, are the leaf that falls and the leaf that lands.
+ * `--fs` is the size of the type; every other measure follows from it.
+ */
+.ex-flapline {
+  display: flex; gap: calc(var(--fs) * .08); flex: none;
+  font-family: var(--font-display); font-stretch: 66%; font-weight: 650; font-size: var(--fs);
+  text-transform: uppercase; font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0;
+}
+.ex-flap {
+  position: relative; flex: none; display: block;
+  width: calc(var(--fs) * .64); height: calc(var(--fs) * 1.42);
+  border-radius: calc(var(--fs) * .08); background: var(--flap-bg); color: var(--flap-ink);
+}
+.ex-flap > span {
+  position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; text-align: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.ex-flap-t, .ex-flap-f {
+  top: 0; line-height: calc(var(--fs) * 1.42); border-radius: calc(var(--fs) * .08) calc(var(--fs) * .08) 0 0;
+  background: linear-gradient(var(--flap-bg-hi), var(--flap-bg));
+}
+.ex-flap-b, .ex-flap-l { bottom: 0; line-height: 0; border-radius: 0 0 calc(var(--fs) * .08) calc(var(--fs) * .08); background: var(--flap-bg); }
+.ex-flap-f { z-index: 2; transform-origin: 50% 100%; transform: perspective(5em) rotateX(-90deg); }
+.ex-flap-l { z-index: 2; transform-origin: 50% 0; transform: perspective(5em) rotateX(90deg); }
+/* The seam between the halves. */
+.ex-flap::after {
+  content: ''; position: absolute; z-index: 3; left: 0; right: 0; top: 50%; height: max(1px, calc(var(--fs) * .03)); margin-top: calc(max(1px, calc(var(--fs) * .03)) / -2);
+  background: var(--flap-seam);
+}
+
+/* ───────────────────────── 3. the opening ───────────────────────── */
+
+/* The opening fills the window from its top edge: the header floats over it (explore.css). */
+.ex-overview > .ex-hero.ex-band {
+  container-type: inline-size;
+  display: grid; align-content: center; gap: clamp(1.5rem, 4.6vh, 3.25rem);
+  min-height: min(100svh, 66rem);
+  padding-block: calc(var(--nav-h) + clamp(1rem, 3.2vh, 2.5rem)) clamp(1.5rem, 3.6vh, 2.5rem);
+}
+.ex-hero-top { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--space-lg) clamp(2rem, 5.5cqw, 5.5rem); }
+/* Thirteen cells to a line: at this size the headline takes a little under three fifths of the column. */
+.ex-hero-title { --fs: clamp(1.75rem, 6.2cqw, 6rem); display: grid; gap: calc(var(--fs) * .16); justify-content: start; }
+.ex-hero-call .ex-flap { color: var(--signal); }
+.ex-hero-foot { display: grid; gap: var(--space-md); justify-items: start; padding-bottom: .2rem; }
+.ex-hero-foot .ex-lede { max-width: 42ch; color: var(--color-ink-2); }
+
+/*
+ * The board. Sixty-six cells across five columns, sized so the whole of it
+ * fits the column: a cell and its gap are .72 of the type size, and the four
+ * gutters between columns are 1.2 each.
+ */
+.ex-dep { display: grid; gap: var(--space-sm); min-width: 0; }
+.ex-dep-board { --fs: 1.9cqw; --gutter: calc(var(--fs) * 1.2); display: grid; gap: calc(var(--fs) * .5); }
+.ex-dep-head, .ex-dep-row { display: flex; gap: var(--gutter); }
+.ex-dep-head {
+  padding-bottom: calc(var(--fs) * .4); border-bottom: var(--rule-hair) solid var(--color-rule-strong);
+  font-size: max(.6875rem, calc(var(--fs) * .62)); font-weight: 680; font-stretch: var(--wdth-sign); color: var(--color-ink-3);
+}
+.ex-dep-head .ex-dep-col { flex: none; width: calc(var(--n) * var(--fs) * .72 - var(--fs) * .08); }
+.ex-dep-rows { display: grid; gap: calc(var(--fs) * .34); }
+.ex-dep-row { position: relative; }
+/* The posting this page follows: a signal lamp in the margin, and a brighter leaf. */
+.ex-dep-row.is-ours::before {
+  content: ''; position: absolute; right: calc(100% + var(--fs) * .5); top: 50%; width: calc(var(--fs) * .46); height: calc(var(--fs) * .46); margin-top: calc(var(--fs) * -.23);
+  border-radius: 50%; background: var(--signal);
+}
+.ex-dep-row.is-ours .ex-flap { --flap-bg: var(--color-paper-3); --flap-bg-hi: var(--color-rule); }
+/* What became of it is said in colour as well as in words. */
+.ex-dep-row .ex-dep-via .ex-flap { color: var(--flap-dim); }
+.ex-dep-row[data-tone="priority"] :is(.ex-dep-fit, .ex-dep-status) .ex-flap { color: var(--line-apply); }
+.ex-dep-row[data-tone="apply"] :is(.ex-dep-fit, .ex-dep-status) .ex-flap { color: var(--line-find-ink); }
+.ex-dep-row[data-tone="queue"] :is(.ex-dep-fit, .ex-dep-status) .ex-flap { color: var(--signal-ink); }
+.ex-dep-row:is([data-tone="aside"], [data-tone="near-miss"], [data-tone="discard"]) .ex-flap { color: var(--flap-dim); }
+/* Under a pointer the board holds (scenes.js). A posting that can be followed says so: a lamp
+   waits in the margin where the followed one's is lit, and its leaves brighten. */
+.ex-dep-row[data-pick] { cursor: pointer; }
+.ex-dep-row[data-pick]::before {
+  content: ''; position: absolute; right: calc(100% + var(--fs) * .5); top: 50%; width: calc(var(--fs) * .46); height: calc(var(--fs) * .46); margin-top: calc(var(--fs) * -.23);
+  border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--signal); opacity: 0; scale: .5;
+  transition: opacity var(--dur-short) var(--ease-out), scale var(--dur-short) var(--ease-out);
+}
+.ex-dep-row .ex-flap { transition: filter var(--dur-short) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .ex-dep-row[data-pick]:hover::before { opacity: 1; scale: 1; }
+  .ex-dep-row[data-pick]:hover .ex-flap { filter: brightness(1.55); }
+  .ex-dep-row[data-pick]:active .ex-flap { filter: brightness(1.25); }
+}
+.ex-dep-pick { display: none; color: var(--color-ink-2); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .ex-dep-pick { display: inline; } }
+.ex-dep-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-lg); font-size: var(--text-xs); color: var(--color-ink-3); }
+.ex .ex-dep-pause {
+  min-height: 32px; padding: 0 .2em; font-size: var(--text-xs); font-weight: 680; color: var(--color-ink-2);
+  text-decoration: underline; text-decoration-color: var(--color-rule-strong); text-underline-offset: .2em;
+  transition: color var(--dur-short) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .ex .ex-dep-pause:hover { color: var(--color-ink); } }
+
+/*
+ * The line: Discover, Match, Tailor, Apply, Track, with the two signals where
+ * they fall. One rule runs behind the row; each stop sits on a patch of the
+ * ground, so the rule reads as running from stop to stop.
+ */
+.ex-hero-line { min-width: 0; }
+.ex-hero-line ol { position: relative; display: flex; align-items: center; justify-content: space-between; }
+.ex-hero-line ol::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--color-rule-strong); }
+.ex-hero-line li { position: relative; display: flex; align-items: center; padding-inline: clamp(.5rem, 1.2cqw, 1rem); background: var(--color-paper); font-size: var(--text-sm); font-stretch: var(--wdth-sign); }
+.ex-hero-line li:first-child { padding-left: 0; }
+.ex-hero-line li:last-child { padding-right: 0; }
+.ex-hero-line a { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; font-weight: 700; color: var(--color-ink-2); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.ex-hl-dot { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 2.5px var(--line); transition: box-shadow var(--dur-short) var(--ease-out), scale var(--dur-short) var(--ease-out); }
+.ex-hl-signal { gap: .6em; font-weight: 640; color: var(--signal-ink); }
+.ex-hl-lamp { width: 8px; height: 8px; rotate: 45deg; border-radius: 1px; background: var(--signal); flex: none; }
+@media (hover: hover) and (pointer: fine) {
+  .ex-hero-line a:hover { color: var(--color-ink); }
+  .ex-hero-line a:hover .ex-hl-dot { box-shadow: inset 0 0 0 6px var(--line); scale: 1.25; }
+}
+.ex-hero-line a:active .ex-hl-dot { scale: .9; }
+
+/* ───────────────────────── 4. the problem ───────────────────────── */
+
+.ex-overview > .ex-problem.ex-band {
+  display: grid; gap: var(--space-xl); padding-block: clamp(3rem, 7vh, 5rem) clamp(2.5rem, 6vh, 4rem);
+  border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+}
+.ex-problem-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.ex-say { font-size: clamp(2.6rem, 1rem + 5vw, 6rem); line-height: .94; letter-spacing: -.026em; max-width: 11ch; }
+.ex-confess {
+  display: grid; gap: .32em; margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  font-size: clamp(1.45rem, .9rem + 1.5vw, 2.35rem); line-height: 1.1; letter-spacing: -.012em;
+}
+
+/* The desk. Away from a wide window it is a tidy collage; held, it is a heap (section 9). */
+.ex-pile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); font-size: var(--text-xs); line-height: 1.35; color: var(--color-ink-2); }
+.ex-pile-item {
+  min-width: 0; padding: var(--space-sm) var(--space-md); overflow: hidden;
+  background: var(--color-sheet); border: var(--rule-hair) solid var(--color-rule); border-radius: 10px; box-shadow: 0 30px 60px -30px oklch(0% 0 0 / .8);
+}
+.ex-pile-tabs, .ex-pile-tracker { grid-column: 1 / -1; }
+.ex-pile-cap { font-weight: 720; color: var(--color-ink); margin-bottom: var(--space-2xs); }
+/* Too many tabs: each is squeezed to a sliver of its title, and the strip runs off the edge. */
+.ex-tabstrip { display: flex; gap: 2px; margin: calc(-1 * var(--space-sm)) calc(-1 * var(--space-md)) 0; padding: 6px 6px 0; background: var(--color-paper-2); }
+.ex-tab { flex: 1 0 5.4rem; min-width: 0; padding: .5em .7em; border-radius: 6px 6px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--color-paper-3); color: var(--color-ink-3); }
+.ex-tab.is-on { background: var(--color-sheet); color: var(--color-ink); font-weight: 640; }
+.ex-tabpage { display: grid; gap: 7px; padding-top: var(--space-sm); }
+.ex-tabpage span { height: 7px; border-radius: 4px; background: var(--color-paper-3); width: 62%; }
+.ex-tabpage span:nth-child(2) { width: 88%; }
+.ex-tabpage span:nth-child(3) { width: 41%; }
+/* The form that takes the resume, then asks for it again. */
+.ex-pile-done { display: flex; align-items: center; gap: .4em; color: var(--line-apply-ink); font-weight: 640; }
+.ex-pile-ask { margin-top: var(--space-2xs); font-weight: 720; color: var(--signal-ink); }
+.ex-pile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xs) var(--space-xs); margin-top: var(--space-2xs); }
+.ex-pile-field { display: grid; gap: 3px; color: var(--color-ink-3); }
+.ex-pile-field:last-child { grid-column: 1 / -1; }
+.ex-pile-input { height: 22px; border: var(--rule-hair) dashed var(--color-rule-strong); border-radius: var(--radius-surface); }
+/* The resume's file names, by the hour. */
+.ex-pile-file { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); padding: .42em 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.ex-pile-file:first-child { border-top: 0; }
+.ex-pile-doc { width: 11px; height: 14px; border-radius: 2px; background: var(--line-find); }
+.ex-pile-name { font-family: var(--font-mono); font-size: .92em; color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-pile-when { color: var(--color-ink-3); white-space: nowrap; }
+/* The tracker nobody kept up. */
+.ex-pile-grid { display: grid; grid-template-columns: 1fr 1.4fr 1fr; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-surface); overflow: hidden; }
+.ex-pile-cell { min-height: 1.9em; padding: .3em .6em; border-top: var(--rule-hair) solid var(--color-rule); border-left: var(--rule-hair) solid var(--color-rule); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-pile-cell:nth-child(3n + 1) { border-left: 0; }
+.ex-pile-cell.is-head { border-top: 0; background: var(--color-paper-2); font-weight: 720; color: var(--color-ink); }
+.ex-pile-cell:nth-child(3n):not(.is-head) { color: var(--signal-ink); }
+
+/* Where nothing holds but there is room, the words stand beside the desk. */
+@media (min-width: 900px) {
+  .ex-problem-stage { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: start; column-gap: clamp(2rem, 5vw, 5.5rem); }
+  .ex-turn { grid-column: 1 / -1; }
+}
+
+/* The turn: what At Reach takes off the desk, and what stays with the reader. */
+.ex-turn { display: grid; gap: .08em; font-size: clamp(2.6rem, 1rem + 5.6vw, 7rem); line-height: .94; letter-spacing: -.028em; }
+.ex-turn-line { display: block; }
+.ex-turn .ex-w { display: inline-block; }
+.ex-turn-call { color: var(--signal); }
+
+/* Three ways to look for work, as three sentences. The last is the answer. */
+.ex-problem-after { display: grid; gap: var(--space-lg); }
+.ex-contrast { display: grid; }
+.ex-contrast li {
+  display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); align-items: baseline; gap: var(--space-2xs) var(--space-xl);
+  padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule-strong); color: var(--color-ink-3);
+}
+.ex-contrast-who { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.5rem); line-height: 1; letter-spacing: -.015em; color: var(--color-ink-2); }
+.ex-contrast-what { font-size: var(--text-lg); line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
+.ex-contrast .is-ours { border-top-color: var(--signal); color: var(--color-ink); }
+.ex-contrast .is-ours .ex-contrast-who { color: var(--signal); }
+.ex-contrast .is-ours .ex-contrast-what { font-weight: 600; }
+.ex-problem-who { color: var(--color-ink-2); max-width: 56ch; }
+
+/* ───────────────────────── 5. every profession ───────────────────────── */
+
+/* Three facts from the code, kept beside the picker where they answer "does it know my field?". */
+.ex-cast-pick .ex-cast-facts {
+  grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); width: 100%; max-width: 30rem;
+  margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-strong);
+}
+.ex-cast-pick .ex-cast-facts li { grid-template-columns: 3.4rem minmax(0, 1fr); align-items: baseline; gap: var(--space-sm); padding-top: 0; border-top: 0; }
+.ex-cast-pick .ex-cast-figure { font-size: 2.5rem; line-height: 1; }
+.ex-cast-pick .ex-cast-fact { font-size: var(--text-sm); max-width: none; }
+
+/* ───────────────────────── 6. the score dial ───────────────────────── */
+
+.ex-score-main { justify-items: center; text-align: center; }
+.ex-dial { --at: 0; position: relative; width: min(100%, 22rem); aspect-ratio: 1; container-type: inline-size; }
+.ex-dial-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ex-dial-svg path { fill: none; }
+/* The rim: five tiers, each as wide as the points it covers. */
+.ex-dial-band { stroke-width: 3.5; stroke: var(--color-rule-strong); }
+.ex-dial-band.ex-dial-near-miss { stroke: var(--color-ink-3); }
+.ex-dial-band.ex-dial-queue { stroke: var(--band-queue); }
+.ex-dial-band.ex-dial-apply { stroke: var(--line-find); }
+.ex-dial-band.ex-dial-priority { stroke: var(--line-apply); }
+.ex-dial-track { stroke: var(--color-paper-3); stroke-width: 10; stroke-linecap: round; }
+/* The arc is a hundred units long (pathLength), so its dash is the score itself. */
+.ex-dial-fill {
+  stroke: var(--color-ink); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100px 200px;
+  stroke-dashoffset: calc(100px - var(--at) * var(--reveal, 1) * 1px);
+  transition: stroke-dashoffset var(--dur-move) var(--ease-out);
+}
+.ex-dial-hand { transform-origin: 100px 100px; transform: rotate(calc(var(--at) * var(--reveal, 1) * 2.7deg)); transition: transform var(--dur-move) var(--ease-out); }
+.ex-dial-hand circle { fill: var(--color-sheet); stroke: var(--color-ink); stroke-width: 4; }
+.ex-dial-read { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .3rem; padding-top: 4%; }
+.ex-scorecard .ex-dial .ex-score-num, html[data-motion="pinned"] .ex-scorecard .ex-dial .ex-score-num { font-size: 40cqw; line-height: .82; letter-spacing: -.045em; }
+.ex-dial-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .85rem; font-size: var(--text-xs); color: var(--color-ink-3); }
+.ex-dial-key li { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.ex-dial-chip { width: 8px; height: 8px; border-radius: 2px; background: var(--color-rule-strong); }
+.ex-dial-key .ex-dial-near-miss .ex-dial-chip { background: var(--color-ink-3); }
+.ex-dial-key .ex-dial-queue .ex-dial-chip { background: var(--band-queue); }
+.ex-dial-key .ex-dial-apply .ex-dial-chip { background: var(--line-find); }
+.ex-dial-key .ex-dial-priority .ex-dial-chip { background: var(--line-apply); }
+.ex-dial-key .is-current { color: var(--color-ink); font-weight: 760; }
+.ex-dial-from { font-variant-numeric: tabular-nums; }
+.ex-scorecard .ex-score-note { max-width: 34ch; min-height: 0; }
+.ex-posting { align-self: start; }
+/* Held, the dial stands beside the posting and its points: the instrument, and what it measured. */
+html[data-motion="pinned"] .ex-scorecard {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+  grid-template-areas: "main posting" "main bars" "presets presets" "meaning meaning" "cap cap";
+}
+html[data-motion="pinned"] .ex-score-main { align-self: center; }
+
+/* What else belongs to a chapter: capabilities from the register, named quietly under its notes. */
+.ex-also { font-size: var(--text-sm); line-height: 1.45; color: var(--color-ink-2); max-width: 46ch; }
+.ex-also-label { margin-right: .6em; font-weight: 760; color: var(--color-ink); }
+.ex-also a { text-decoration-color: var(--color-rule-strong); transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .ex-also a:hover { color: var(--color-ink); text-decoration-color: currentColor; } }
+
+/* Track's status, on one line of the opening's board. */
+.ex-track-sign { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); }
+.ex-track-sign-label { font-size: var(--text-xs); font-weight: 720; font-stretch: var(--wdth-sign); color: var(--color-ink-3); }
+.ex-track-flap { --fs: clamp(1rem, .8rem + .7vw, 1.5rem); }
+.ex-track-flap .ex-flap { color: var(--line-track-ink); }
+
+/* ───────────────────────── 7. your machine ───────────────────────── */
+
+/* The closing promise on drafting blue, laid over the foot of the run as the next sheet. */
+.ex-overview > .ex-hood.ex-band { z-index: 3; margin-top: calc(-1 * var(--radius-sheet)); border-radius: var(--radius-sheet); }
+.ex-hood .ex-lede { color: var(--color-ink-2); }
+/* The sticky "Never." column slides under what follows it, not across it. */
+.ex-does { position: relative; z-index: 1; background: var(--color-paper); }
+
+/* ───────────────────────── 8. run and close ───────────────────────── */
+
+/* The line, run by hand, straight after the chapters and what At Reach never does: the sheet is
+   laid over Never's foot. What the posting is doing is said as large as a headline. */
+.ex-overview > .ex-run.ex-band {
+  z-index: 2; margin-top: calc(-1 * var(--radius-sheet));
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  padding-bottom: calc(clamp(3rem, 2rem + 3vw, 5rem) + var(--radius-sheet));
+}
+.ex-run .ex-lede { color: var(--color-ink-2); }
+.ex-run .ex-platform { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); }
+.ex-run .ex-route-status { display: grid; gap: var(--space-2xs); margin-top: var(--space-xl); padding-top: var(--space-md); }
+.ex-run .ex-route-live {
+  font-family: var(--font-serif); font-weight: 400; font-stretch: 100%;
+  font-size: clamp(1.7rem, 1rem + 2.4vw, 3.4rem); line-height: 1.04; letter-spacing: -.02em; min-height: 2.1em; text-wrap: balance;
+}
+.ex-run .ex-route-again { margin-left: 0; justify-self: start; }
+
+/* The last sheet is the reader's: the same red as the two signals, because the next move is theirs. */
+.ex-overview > .ex-close.ex-band {
+  z-index: 1; margin-top: calc(-1 * var(--radius-sheet)); margin-bottom: var(--space-2xl);
+  border-radius: var(--radius-sheet); padding-block: clamp(4rem, 10vh, 8rem);
+}
+.ex-close .ex-lede { color: var(--color-ink); }
+[data-ground="signal"] .ex-btn-solid { border-color: var(--color-ink); }
+@media (hover: hover) and (pointer: fine) {
+  [data-ground="signal"] .ex-btn-solid:hover { background: var(--color-ink-3); border-color: var(--color-ink-3); color: var(--color-on-ink); }
+}
+
+/* ───────────────────────── 9. held layouts ───────────────────────── */
+
+/*
+ * In a wide window the problem holds like a sheet: its stage sticks at the top
+ * of the window for the length of the run while motion.js lights the
+ * confessions, heaps the desk, sweeps it and says the turn over the cleared
+ * stage, with the three ways to look for work coming up under it.
+ */
+/* A focused control is kept clear of the header. Nothing is kept clear at the foot: a held sheet's
+   own controls sit there, beside the rail, and focusing one must never nudge the page. */
+html[data-motion="pinned"] { scroll-padding-top: var(--nav-h); }
+html[data-motion="pinned"] .ex-overview > .ex-problem.ex-band { padding-top: 0; gap: var(--space-md); }
+/* A window and a half of scroll: the desk fills, then is swept for the turn. */
+html[data-motion="pinned"] .ex-problem-run { height: calc(var(--stage-h) * 1.6); }
+html[data-motion="pinned"] .ex-problem-stage {
+  position: sticky; top: var(--top-h); height: var(--stage-h); padding-top: var(--nav-h);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(2rem, 5vw, 5.5rem);
+}
+html[data-motion="pinned"] .ex-say { font-size: clamp(2.6rem, min(1rem + 4.4vw, 11vh), 5.6rem); }
+html[data-motion="pinned"] .ex-confess { font-size: clamp(1.3rem, min(.8rem + 1.3vw, 3.6vh), 2.1rem); }
+html[data-motion="pinned"] .ex-pile { display: block; position: relative; height: min(36rem, 76vh); font-size: var(--text-sm); }
+html[data-motion="pinned"] .ex-pile-item { position: absolute; }
+html[data-motion="pinned"] .ex-pile-tabs { left: 0; right: 3%; top: 2%; }
+html[data-motion="pinned"] .ex-pile-form { left: 1%; width: 48%; top: 23%; }
+html[data-motion="pinned"] .ex-pile-files { left: 45%; width: 54%; top: 33%; }
+html[data-motion="pinned"] .ex-pile-tracker { left: 13%; width: 64%; top: 63%; }
+/* The turn is said in the upper part of the cleared stage, and the three ways to look for work
+   come up under it while it is still held: one last frame, not two. */
+html[data-motion="pinned"] .ex-turn { position: absolute; inset: var(--nav-h) 0 34% 0; place-content: center; text-align: center; pointer-events: none; }
+html[data-motion="pinned"] .ex-problem-after { position: relative; z-index: 1; margin-top: calc(var(--stage-h) * -.36); }
+html[data-motion="pinned"] .ex-turn-line { overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; }
+
+/* A short window gives the board back some of the hero's padding. */
+@media (max-height: 780px) {
+  html[data-motion="pinned"] .ex-overview > .ex-hero.ex-band { gap: clamp(1rem, 3vh, 1.75rem); padding-block: calc(var(--nav-h) + clamp(.5rem, 1.6vh, 1.25rem)) clamp(1rem, 2.4vh, 1.5rem); }
+  html[data-motion="pinned"] .ex-hero-line a { min-height: 36px; }
+  html[data-motion="pinned"] .ex-hero-title { --fs: clamp(1.75rem, 5.3cqw, 4.8rem); }
+  html[data-motion="pinned"] .ex-dep-row:nth-child(n + 7) { display: none; }
+}
+
+/* ───────────────────────── 10. narrow, still, eased ───────────────────────── */
+
+@media (max-width: 1100px) {
+  /* The source column gives its cells to the rest: 56 across. */
+  .ex-dep-via { display: none; }
+  .ex-dep-board { --fs: 2.26cqw; }
+}
+@media (max-width: 1000px) {
+  /* The names go under their stops, and the signals keep only their lamps. */
+  .ex-hero-line ol { align-items: flex-start; }
+  .ex-hero-line ol::before { top: 5.5px; }
+  .ex-hero-line li { padding-inline: .35rem; font-size: var(--text-xs); }
+  .ex-hero-line a { flex-direction: column; align-items: center; gap: .55em; min-height: 44px; }
+  .ex-hero-line li:first-child a { align-items: flex-start; }
+  .ex-hero-line li:last-child a { align-items: flex-end; }
+  .ex-hl-signal { padding-top: 1.5px; }
+  .ex-hl-signal .ex-hl-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 900px) {
+  .ex-hero-top { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .ex-hero-title { --fs: clamp(1.5rem, 10.6cqw, 5rem); }
+  .ex-contrast li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .ex-overview > .ex-hero.ex-band { min-height: 0; padding-block: calc(var(--nav-h) + var(--space-md)) var(--space-xl); }
+  /* A row becomes two lines: the role, then its fit and what became of it. Four postings show. */
+  .ex-dep-board { --fs: 5.5cqw; gap: calc(var(--fs) * .6); }
+  .ex-dep-head, .ex-dep-employer { display: none; }
+  .ex-dep-row { flex-wrap: wrap; gap: calc(var(--fs) * .3) var(--gutter); }
+  .ex-dep-role { flex-basis: 100%; }
+  .ex-dep-rows { gap: calc(var(--fs) * .7); }
+  .ex-dep-row:nth-child(n + 5) { display: none; }
+  .ex-dep-row.is-ours::before { display: none; }
+  .ex-dep-row.is-ours .ex-dep-role .ex-flap { color: var(--flap-ink); }
+  .ex-overview > .ex-problem.ex-band { gap: var(--space-2xl); }
+  .ex-pile { grid-template-columns: minmax(0, 1fr); }
+  .ex-overview > .ex-close.ex-band { margin-bottom: var(--space-lg); }
+  .ex-run .ex-route-live { min-height: 3.2em; }
+}
+
+/* Nothing on the board moves for a reader who asked for stillness, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) { .ex-dep-pause { display: none; } }
+
+/* Lenis eases the wheel in the held layout (motion.js). It moves the page's own scroll position. */
+html.lenis { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }

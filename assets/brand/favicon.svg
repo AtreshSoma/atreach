@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The tile for 16 to 48 px (favicons, extension, tray): heavier strokes
+       and a larger point, so the red survives at 16 px. No hinge shading. -->
+  <rect width="64" height="64" rx="14" fill="#18223A"/>
+  <g fill="none" stroke="#F4EFE6" stroke-linecap="round">
+    <path d="M14.5 56 L27 22.5 M49.5 56 L37 22.5" stroke-width="9"/>
+    <path d="M20.5 42 H43.5" stroke-width="6"/>
+  </g>
+  <circle cx="32" cy="11" r="6.4" fill="#EF4C3C"/>
+</svg>
