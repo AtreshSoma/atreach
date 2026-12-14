@@ -17,6 +17,9 @@ are overwritten.
 
 Atresh Somayajula: [LinkedIn](https://www.linkedin.com/in/atresh) · atresh.somayajula@gmail.com
 
+Found a security problem? Please report it privately:
+[report a vulnerability](https://github.com/AtreshSoma/atreach/security/advisories/new).
+
 ## Licences
 
 - The website's own code and text: MIT (see `LICENSE`).

@@ -1,6 +1,6 @@
 /**
- * At Reach insights: sign in with a one-time email code (Supabase Auth), then
- * read public.insights, which refuses anyone who is not a listed admin. The
+ * At Reach insights: sign in with a one-time email link (Supabase Auth; a
+ * code works too when the project's email carries one), then read public.insights, which refuses anyone who is not a listed admin. The
  * session lives in sessionStorage, so closing the tab signs out. Installer
  * download totals come from GitHub's public release list.
  *
@@ -31,7 +31,11 @@ function show(view) {
 
 /* ───────── auth ───────── */
 
-const headers = (token) => ({ 'content-type': 'application/json', apikey: cfg.key, authorization: `Bearer ${token ?? cfg.key}` });
+// A legacy anon key is a JWT and goes in Authorization too; a publishable key goes in apikey alone.
+const headers = (token) => {
+  const bearer = token ?? (/^eyJ/.test(cfg.key) ? cfg.key : null);
+  return { 'content-type': 'application/json', apikey: cfg.key, ...(bearer ? { authorization: `Bearer ${bearer}` } : {}) };
+};
 
 function readSession() {
   try {
@@ -53,6 +57,13 @@ function sessionFromLink() {
   return saveSession({ access_token: params.get('access_token'), expires_in: params.get('expires_in') });
 }
 
+/** A used or expired link lands here with an error instead of a token. */
+function linkFailed() {
+  const failed = new URLSearchParams(location.hash.slice(1)).has('error');
+  if (failed) history.replaceState(null, '', location.pathname);
+  return failed;
+}
+
 /** Show the sign-in form. Its handlers are attached once, by wireSignIn. */
 function signIn() {
   show('signin');
@@ -68,11 +79,15 @@ function wireSignIn() {
     email = String(new FormData(emailForm).get('email') ?? '').trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Enter your email address.'; return; }
     status.textContent = 'Sending…';
-    // create_user false: a code is sent only to an existing account; nobody can sign up here.
-    const res = await fetch(`${cfg.url}/auth/v1/otp`, { method: 'POST', headers: headers(), body: JSON.stringify({ email, create_user: false }) }).catch(() => null);
+    // create_user false: an email is sent only to an existing account; nobody can sign up here.
+    const back = encodeURIComponent(location.origin + location.pathname);
+    const res = await fetch(`${cfg.url}/auth/v1/otp?redirect_to=${back}`, { method: 'POST', headers: headers(), body: JSON.stringify({ email, create_user: false }) }).catch(() => null);
     // The same answer either way, so this form does not reveal which addresses have accounts.
-    status.textContent = res ? 'If that address can sign in, a code is on its way. Enter it below.' : 'Could not reach the sign-in service.';
-    if (res) { codeForm.hidden = false; $('#inCode').focus(); }
+    // The exception is the mail limit, which is the same for every address.
+    status.textContent = !res ? 'Could not reach the sign-in service.'
+      : res.status === 429 ? 'Too many sign-in emails were asked for. Use the latest one, or try again in an hour.'
+        : 'If that address can sign in, an email is on its way. Open its link in this browser.';
+    if (res) codeForm.hidden = false;
   });
   codeForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -98,7 +113,7 @@ function table(caption, rows, columns) {
     caption ? el('h2', { text: caption }) : null,
     rows.length
       ? el('table', {},
-        el('thead', {}, el('tr', {}, columns.map((c) => el('th', { scope: 'col', text: c.label })))),
+        el('thead', {}, el('tr', {}, columns.map((c, i) => el('th', { scope: 'col', class: i === columns.length - 1 ? 'ar-num' : '', text: c.label })))),
         el('tbody', {}, rows.map((r) => el('tr', {}, columns.map((c, i) => {
           const value = r[c.key];
           if (i < columns.length - 1) return el('td', { text: value ?? '' });
@@ -197,7 +212,7 @@ async function load(session) {
     tile('Visitors', t.visitors, `${fmt.format(t.new_visitors ?? 0)} new · ${fmt.format(t.returning_visitors ?? 0)} returning`),
     tile('Visits', t.visits),
     tile('Page views', t.pageviews),
-    tile('Download clicks', t.downloads, `by ${fmt.format(t.downloaders ?? 0)} visitors`),
+    tile('Download clicks', t.downloads, `by ${fmt.format(t.downloaders ?? 0)} visitor${t.downloaders === 1 ? '' : 's'}`),
     tile('Contact clicks', t.contacts),
   );
   chart(r.daily ?? []);
@@ -212,6 +227,12 @@ async function load(session) {
     table('Languages', r.languages ?? [], named('visitors')),
     table('How far people read', r.engagement ?? [], named('visits', 'Visits')),
   );
+  const when = (t) => new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  $('[data-recent]').replaceChildren(table('', (r.recent ?? []).map((v) => ({
+    when: when(v.last_seen), kind: v.returning ? 'Returning' : 'New', from: v.campaign ? `${v.referrer} (${v.campaign})` : v.referrer,
+    system: [v.os, v.device].filter(Boolean).join(', '), region: v.region, download: v.download ?? 'No', pageviews: v.pageviews,
+  })), [{ key: 'when', label: 'Last seen' }, { key: 'kind', label: 'Visitor' }, { key: 'from', label: 'Came from' }, { key: 'system', label: 'System' },
+    { key: 'region', label: 'Time zone' }, { key: 'download', label: 'Download click' }, { key: 'pageviews', label: 'Pages' }]));
   const notes = r.feedback ?? [];
   $('[data-feedback]').replaceChildren(notes.length
     ? el('ul', { class: 'ar-in-notes' }, notes.map((f) => el('li', {},
@@ -228,6 +249,8 @@ if (!cfg) {
   wireSignIn();
   $('[data-signout]').addEventListener('click', () => { sessionStorage.removeItem(SESSION_KEY); location.reload(); });
   $('[data-days]').addEventListener('change', () => { const s = readSession(); if (s) load(s); else signIn(); });
+  const failed = linkFailed();
   const session = sessionFromLink() ?? readSession();
-  if (session) load(session); else signIn();
+  if (session) load(session);
+  else { signIn(); if (failed) $('[data-status]').textContent = 'That link has expired or was already used. Ask for a new one.'; }
 }

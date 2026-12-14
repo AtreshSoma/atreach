@@ -320,13 +320,15 @@ html[data-context="site"][data-js]:not([data-ready]) :is(.ex-top, .ar-hero) { vi
 .ar-in-range { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); font-weight: 650; }
 .ar-in-range select { font: inherit; color: var(--color-ink); background: var(--color-paper-2); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-surface); min-height: 40px; padding: 0 .6rem; }
 .ar-tiles { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: var(--space-lg) 0; }
-.ar-tile { display: grid; gap: var(--space-3xs); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: calc(var(--radius-surface) * 2); background: var(--color-paper-2); }
+.ar-tile { display: grid; align-content: start; gap: var(--space-3xs); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: calc(var(--radius-surface) * 2); background: var(--color-paper-2); }
 .ar-tile-label { font-size: var(--text-sm); color: var(--color-ink-3); font-weight: 650; }
 .ar-tile-value { font-family: var(--font-serif); font-size: clamp(2rem, 1.4rem + 1.6vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .ar-tile-note { font-size: var(--text-xs); color: var(--color-ink-3); }
 .ar-in-block { margin-top: var(--space-lg); }
 .ar-in-block h2 { margin: 0 0 var(--space-xs); font-size: var(--text-lg); }
 .ar-in-grid { display: grid; gap: 0 var(--space-xl); }
+.ar-in-scroll { overflow-x: auto; }
+.ar-in-scroll table { min-width: 46rem; }
 @media (min-width: 860px) { .ar-in-grid { grid-template-columns: 1fr 1fr; } }
 .ar-chart svg { width: 100%; height: auto; display: block; }
 .ar-chart .ar-grid { stroke: var(--color-rule); stroke-width: 1; }

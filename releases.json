@@ -1,19 +1,53 @@
 {
   "latest": {
-    "version": "0.3.0",
-    "tag": "v0.3.0",
-    "date": "2026-12-09",
-    "page": "https://github.com/AtreshSoma/atreach/releases/tag/v0.3.0",
+    "version": "0.4.0",
+    "tag": "v0.4.0",
+    "date": "2026-12-14",
+    "page": "https://github.com/AtreshSoma/atreach/releases/tag/v0.4.0",
     "installers": {
       "mac-arm64": {
-        "name": "AtReach-0.3.0-mac-arm64.dmg",
-        "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.3.0/AtReach-0.3.0-mac-arm64.dmg",
-        "size": 147090726
+        "name": "AtReach-0.4.0-mac-arm64.dmg",
+        "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/AtReach-0.4.0-mac-arm64.dmg",
+        "size": 146187519
+      },
+      "mac-x64": {
+        "name": "AtReach-0.4.0-mac-x64.dmg",
+        "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/AtReach-0.4.0-mac-x64.dmg",
+        "size": 154193468
+      },
+      "win-x64": {
+        "name": "AtReach-0.4.0-win-x64.exe",
+        "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/AtReach-0.4.0-win-x64.exe",
+        "size": 142852633
       }
     },
-    "sumsUrl": "https://github.com/AtreshSoma/atreach/releases/download/v0.3.0/SHA256SUMS.txt"
+    "sumsUrl": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/SHA256SUMS.txt"
   },
   "releases": [
+    {
+      "version": "0.4.0",
+      "tag": "v0.4.0",
+      "date": "2026-12-14",
+      "page": "https://github.com/AtreshSoma/atreach/releases/tag/v0.4.0",
+      "installers": {
+        "mac-arm64": {
+          "name": "AtReach-0.4.0-mac-arm64.dmg",
+          "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/AtReach-0.4.0-mac-arm64.dmg",
+          "size": 146187519
+        },
+        "mac-x64": {
+          "name": "AtReach-0.4.0-mac-x64.dmg",
+          "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/AtReach-0.4.0-mac-x64.dmg",
+          "size": 154193468
+        },
+        "win-x64": {
+          "name": "AtReach-0.4.0-win-x64.exe",
+          "url": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/AtReach-0.4.0-win-x64.exe",
+          "size": 142852633
+        }
+      },
+      "sumsUrl": "https://github.com/AtreshSoma/atreach/releases/download/v0.4.0/SHA256SUMS.txt"
+    },
     {
       "version": "0.3.0",
       "tag": "v0.3.0",
