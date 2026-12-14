@@ -53,6 +53,9 @@ function heroDownloads(platform) {
       }
     }
   }
+  // The browser said which chip this Mac has, so the button is already the right one.
+  const chip = document.querySelector('[data-hero-chip]');
+  if (chip && platform.os === 'mac' && platform.arch !== 'unknown') chip.hidden = true;
   const mine = platform.os === 'mac' ? mac : platform.os === 'windows' ? win : null;
   if (mine && mine === win && mac) actions.prepend(win);
   // The solid button is this computer's installer, or none: never another system's
