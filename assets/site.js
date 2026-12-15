@@ -8,10 +8,9 @@
  *    configured, and never in the way of a download).
  *  - Send a feedback note, when the site has somewhere to send it.
  */
-import { requestUpdates, submitFeedback, track } from './analytics.js';
+import { analyticsAllowed, requestUpdates, requestUpdatesWithGoogle, submitFeedback, track } from './analytics.js';
 import { detectPlatform, installerFor, refineArch } from './platform.js';
 
-const OS_LABEL = { mac: 'macOS', windows: 'Windows' };
 
 /* ───────── the download for this computer ───────── */
 
@@ -75,34 +74,9 @@ async function offerDownload() {
   const platform = await refineArch(detectPlatform(nav.userAgent, nav.userAgentData, nav.maxTouchPoints), nav.userAgentData);
   heroDownloads(platform);
   const id = installerFor(platform);
+  // The board marks this computer's row; the hero above already holds the big button.
   const row = id ? document.querySelector(`.ar-dl-row[data-platform="${id}"]`) : null;
-  const link = row?.querySelector('a.ar-dl-btn');
-  const primary = document.querySelector('.ar-dl-primary');
-  const hint = document.querySelector('[data-os-hint]');
-
-  // Steps for this computer's system first.
-  const steps = document.querySelector(`[data-os-steps="${platform.os}"]`);
-  if (steps) steps.dataset.first = '';
-
   if (row) row.dataset.recommended = '';
-  if (primary && link) {
-    const main = primary.querySelector('.ar-dl-main');
-    main.href = link.href;
-    for (const key of ['os', 'arch', 'version']) main.dataset[key] = link.dataset[key];
-    primary.querySelector('[data-os-label]').textContent = OS_LABEL[platform.os];
-    if (hint) {
-      const intelReady = Boolean(document.querySelector('.ar-dl-row[data-platform="mac-x64"] a.ar-dl-btn'));
-      hint.textContent = platform.os === 'mac'
-        ? (platform.arch === 'x64' ? 'For Macs with an Intel chip.'
-          : `For Macs with Apple silicon (M1 and later). ${intelReady ? 'On an Intel Mac, use the Intel row below.' : 'The Intel Mac version is coming soon.'}`)
-        : 'For Windows 10 and 11, 64-bit.';
-    }
-    primary.hidden = false;
-  } else if (primary && hint && ELSEWHERE[platform.os]) {
-    hint.textContent = ELSEWHERE[platform.os];
-    primary.querySelector('.ar-dl-main').hidden = true;
-    primary.hidden = false;
-  }
 }
 
 /* ───────── counting, if switched on ───────── */
@@ -182,6 +156,15 @@ function updatesOffer() {
   let installer = '';
   let opener = null;
   const remember = (value) => { try { localStorage.setItem(UPDATES_KEY, value); } catch { /* fine */ } };
+  const thank = (name) => {
+    remember('sent');
+    form.hidden = true;
+    card.querySelector('[data-google]').hidden = true;
+    card.querySelector('h2').textContent = name ? `Thank you, ${name.split(/\s+/)[0]}.` : 'Thank you.';
+    card.querySelector('p').textContent = 'You will hear from me when there is something worth knowing. Enjoy At Reach.';
+    setTimeout(() => { card.hidden = true; }, 6000);
+  };
+  const google = googleButton(card, () => installer, thank, status);
   const close = (answer) => {
     if (answer) remember(answer);
     card.hidden = true;
@@ -195,8 +178,9 @@ function updatesOffer() {
     opener = a;
     status.textContent = '';
     card.hidden = false;
-    // After the browser has taken the click for the download.
-    setTimeout(() => card.querySelector('input[name="name"]').focus({ preventScroll: true }), 50);
+    google();
+    // To the card, not a field: on a phone a focused field would pop the keyboard up.
+    setTimeout(() => card.focus({ preventScroll: true }), 50);
   });
   card.querySelector('[data-updates-close]').addEventListener('click', () => close('closed'));
   card.addEventListener('keydown', (event) => { if (event.key === 'Escape') close('closed'); });
@@ -213,12 +197,59 @@ function updatesOffer() {
     const ok = await requestUpdates({ name, email, installer });
     button.disabled = false;
     if (!ok) { status.textContent = 'That did not go through. Try again in a moment.'; return; }
-    remember('sent');
-    form.hidden = true;
-    card.querySelector('h2').textContent = `Thank you, ${name.split(/\s+/)[0]}.`;
-    card.querySelector('p').textContent = 'You will hear from me when there is something worth knowing. Enjoy At Reach.';
-    setTimeout(() => { card.hidden = true; }, 6000);
+    thank(name);
   });
+}
+
+/**
+ * "Continue with Google" on the updates card, when the site has a Google client
+ * ID. Google's script is loaded only when the card first opens, and never for
+ * a browser that asked not to be counted (Do Not Track, Global Privacy Control,
+ * or counting turned off). If it does not load or draw its button within a few
+ * seconds (blocked, or third-party sign-in turned off), the button stays hidden
+ * and the typed fields are all there is. Only Google's signed credential is
+ * sent; the database asks Google whose it is.
+ * @returns {() => void} call when the card opens
+ */
+function googleButton(card, installer, thank, status) {
+  const clientId = globalThis.AT_REACH?.analytics?.google;
+  const box = card.querySelector('[data-google]');
+  if (!clientId || !box || !analyticsAllowed()) return () => {};
+  let started = false;
+  const firstName = (credential) => {
+    try { return JSON.parse(atob(credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).given_name ?? ''; } catch { return ''; }
+  };
+  return () => {
+    if (started) return;
+    started = true;
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    const giveUp = setTimeout(() => { box.hidden = true; }, 5000);
+    script.onerror = () => { clearTimeout(giveUp); box.hidden = true; };
+    script.onload = () => {
+      const id = globalThis.google?.accounts?.id;
+      if (!id) return;
+      id.initialize({
+        client_id: clientId,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        use_fedcm_for_button: true,
+        callback: async ({ credential }) => {
+          status.textContent = 'Sending…';
+          const ok = await requestUpdatesWithGoogle({ credential, installer: installer() });
+          if (ok) { status.textContent = ''; thank(firstName(credential)); }
+          else status.textContent = 'Google sign-in did not go through. Type your name and email instead.';
+        },
+      });
+      const target = box.querySelector('[data-google-button]');
+      id.renderButton(target, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: Math.min(320, target.clientWidth || 300) });
+      // Shown once Google has drawn its button.
+      const drawn = () => { if (target.childElementCount) { clearTimeout(giveUp); box.hidden = false; return true; } return false; };
+      if (!drawn()) new MutationObserver((_, o) => { if (drawn()) o.disconnect(); }).observe(target, { childList: true, subtree: true });
+    };
+    document.head.append(script);
+  };
 }
 
 offerDownload();

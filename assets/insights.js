@@ -236,8 +236,8 @@ async function load(session) {
     { key: 'region', label: 'Time zone' }, { key: 'download', label: 'Download click' }, { key: 'pageviews', label: 'Pages' }]));
   const people = r.signups ?? [];
   $('[data-signups]').replaceChildren(people.length
-    ? table('', people.map((p) => ({ when: when(p.created_at), name: p.name, email: p.email, installer: p.installer ?? '' })),
-      [{ key: 'when', label: 'When' }, { key: 'name', label: 'Name' }, { key: 'email', label: 'Email' }, { key: 'installer', label: 'Downloading' }], { plain: true })
+    ? table('', people.map((p) => ({ when: when(p.created_at), name: p.name, email: p.email, how: p.source === 'google' ? 'Google, confirmed' : 'Typed', installer: p.installer ?? '' })),
+      [{ key: 'when', label: 'When' }, { key: 'name', label: 'Name' }, { key: 'email', label: 'Email' }, { key: 'how', label: 'How' }, { key: 'installer', label: 'Downloading' }], { plain: true })
     : el('p', { class: 'ar-small', text: 'Nobody in this period yet.' }));
   const notes = r.feedback ?? [];
   $('[data-feedback]').replaceChildren(notes.length

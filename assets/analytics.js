@@ -137,6 +137,16 @@ export function requestUpdates({ name, email, installer = '' }) {
 }
 
 /**
+ * The same through "Continue with Google": only Google's signed credential is
+ * sent, and the database asks Google whose it is.
+ * @returns {Promise<boolean>} whether it was accepted
+ */
+export function requestUpdatesWithGoogle({ credential, installer = '' }) {
+  if (!config()) return Promise.resolve(false);
+  return post('request_updates_google', { credential: String(credential ?? '').slice(0, 4096), installer: clip(installer, 40) }, config(), { answer: true });
+}
+
+/**
  * Send a feedback note. Name and email are optional and given by the visitor.
  * @returns {Promise<boolean>} whether it was accepted
  */
