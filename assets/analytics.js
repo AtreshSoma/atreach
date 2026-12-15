@@ -124,6 +124,19 @@ export function track(event, extra = {}) {
 }
 
 /**
+ * Leave a name and email for setup help and new versions. Both are required,
+ * and given by the visitor. No visitor ID is sent with them, so they cannot be
+ * matched to visits.
+ * @returns {Promise<boolean>} whether it was accepted
+ */
+export function requestUpdates({ name, email, installer = '' }) {
+  if (!config()) return Promise.resolve(false);
+  return post('request_updates', {
+    name: clip(name.trim(), 100), email: clip(email.trim(), 200), installer: clip(installer, 40),
+  }, config(), { answer: true });
+}
+
+/**
  * Send a feedback note. Name and email are optional and given by the visitor.
  * @returns {Promise<boolean>} whether it was accepted
  */

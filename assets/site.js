@@ -8,7 +8,7 @@
  *    configured, and never in the way of a download).
  *  - Send a feedback note, when the site has somewhere to send it.
  */
-import { submitFeedback, track } from './analytics.js';
+import { requestUpdates, submitFeedback, track } from './analytics.js';
 import { detectPlatform, installerFor, refineArch } from './platform.js';
 
 const OS_LABEL = { mac: 'macOS', windows: 'Windows' };
@@ -160,7 +160,69 @@ function feedbackForm() {
   });
 }
 
+/* ───────── after a download: an offer of updates ───────── */
+
+const UPDATES_KEY = 'ar-updates';
+
+/**
+ * When a download starts, offer setup help and news of new versions for a
+ * name and an email. It never stands in the way of the download, appears at
+ * most once per browser (until answered or closed), and only when the site
+ * has somewhere to keep the answer.
+ */
+function updatesOffer() {
+  const card = document.querySelector('[data-updates]');
+  if (!card || !globalThis.AT_REACH?.analytics) return;
+  let seen = null;
+  try { seen = localStorage.getItem(UPDATES_KEY); } catch { /* storage refused */ }
+  if (seen) return;
+  const form = card.querySelector('form');
+  const status = card.querySelector('.ar-updates-status');
+  const button = form.querySelector('button[type="submit"]');
+  let installer = '';
+  let opener = null;
+  const remember = (value) => { try { localStorage.setItem(UPDATES_KEY, value); } catch { /* fine */ } };
+  const close = (answer) => {
+    if (answer) remember(answer);
+    card.hidden = true;
+    if (opener instanceof HTMLElement && document.contains(opener)) opener.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', (event) => {
+    const a = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!a?.dataset.os || !a.dataset.version || !/^https:/.test(a.href) || !card.hidden) return;
+    try { if (localStorage.getItem(UPDATES_KEY)) return; } catch { /* show it */ }
+    installer = [a.dataset.os, a.dataset.arch, a.dataset.version].filter(Boolean).join(' ');
+    opener = a;
+    status.textContent = '';
+    card.hidden = false;
+    // After the browser has taken the click for the download.
+    setTimeout(() => card.querySelector('input[name="name"]').focus({ preventScroll: true }), 50);
+  });
+  card.querySelector('[data-updates-close]').addEventListener('click', () => close('closed'));
+  card.addEventListener('keydown', (event) => { if (event.key === 'Escape') close('closed'); });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    if (String(data.get('website') ?? '')) { close('sent'); return; }
+    if (!name) { status.textContent = 'Add your name.'; form.querySelector('input[name="name"]').focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Add your email address.'; form.querySelector('input[name="email"]').focus(); return; }
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    const ok = await requestUpdates({ name, email, installer });
+    button.disabled = false;
+    if (!ok) { status.textContent = 'That did not go through. Try again in a moment.'; return; }
+    remember('sent');
+    form.hidden = true;
+    card.querySelector('h2').textContent = `Thank you, ${name.split(/\s+/)[0]}.`;
+    card.querySelector('p').textContent = 'You will hear from me when there is something worth knowing. Enjoy At Reach.';
+    setTimeout(() => { card.hidden = true; }, 6000);
+  });
+}
+
 offerDownload();
+updatesOffer();
 countClicks();
 countReach();
 feedbackForm();

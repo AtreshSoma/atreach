@@ -107,16 +107,16 @@ function tile(label, value, note) {
   return el('div', { class: 'ar-tile' }, el('span', { class: 'ar-tile-label', text: label }), el('span', { class: 'ar-tile-value', text: fmt.format(value ?? 0) }), note ? el('span', { class: 'ar-tile-note', text: note }) : null);
 }
 
-function table(caption, rows, columns) {
+function table(caption, rows, columns, { plain = false } = {}) {
   const max = Math.max(1, ...rows.map((r) => Number(r[columns[columns.length - 1].key]) || 0));
   return el(caption ? 'section' : 'div', { class: 'ar-in-block' },
     caption ? el('h2', { text: caption }) : null,
     rows.length
       ? el('table', {},
-        el('thead', {}, el('tr', {}, columns.map((c, i) => el('th', { scope: 'col', class: i === columns.length - 1 ? 'ar-num' : '', text: c.label })))),
+        el('thead', {}, el('tr', {}, columns.map((c, i) => el('th', { scope: 'col', class: !plain && i === columns.length - 1 ? 'ar-num' : '', text: c.label })))),
         el('tbody', {}, rows.map((r) => el('tr', {}, columns.map((c, i) => {
           const value = r[c.key];
-          if (i < columns.length - 1) return el('td', { text: value ?? '' });
+          if (plain || i < columns.length - 1) return el('td', { text: value ?? '' });
           const n = Number(value) || 0;
           return el('td', { class: 'ar-num' }, el('span', { class: 'ar-bar', style: `--w:${(n / max) * 100}%`, 'aria-hidden': 'true' }), fmt.format(n));
         })))))
@@ -214,6 +214,7 @@ async function load(session) {
     tile('Page views', t.pageviews),
     tile('Download clicks', t.downloads, `by ${fmt.format(t.downloaders ?? 0)} visitor${t.downloaders === 1 ? '' : 's'}`),
     tile('Contact clicks', t.contacts),
+    tile('Asked for updates', (r.signups ?? []).length, `${fmt.format(r.signups_total ?? 0)} in all`),
   );
   chart(r.daily ?? []);
   const named = (key, label = 'Visitors') => [{ key: 'name', label: 'Name' }, { key, label }];
@@ -233,6 +234,11 @@ async function load(session) {
     system: [v.os, v.device].filter(Boolean).join(', '), region: v.region, download: v.download ?? 'No', pageviews: v.pageviews,
   })), [{ key: 'when', label: 'Last seen' }, { key: 'kind', label: 'Visitor' }, { key: 'from', label: 'Came from' }, { key: 'system', label: 'System' },
     { key: 'region', label: 'Time zone' }, { key: 'download', label: 'Download click' }, { key: 'pageviews', label: 'Pages' }]));
+  const people = r.signups ?? [];
+  $('[data-signups]').replaceChildren(people.length
+    ? table('', people.map((p) => ({ when: when(p.created_at), name: p.name, email: p.email, installer: p.installer ?? '' })),
+      [{ key: 'when', label: 'When' }, { key: 'name', label: 'Name' }, { key: 'email', label: 'Email' }, { key: 'installer', label: 'Downloading' }], { plain: true })
+    : el('p', { class: 'ar-small', text: 'Nobody in this period yet.' }));
   const notes = r.feedback ?? [];
   $('[data-feedback]').replaceChildren(notes.length
     ? el('ul', { class: 'ar-in-notes' }, notes.map((f) => el('li', {},

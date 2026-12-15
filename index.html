@@ -87,6 +87,21 @@
 <div class="ex-progress" aria-hidden="true"></div>
 
 <main id="main" class="ex-main" tabindex="-1">
+  <!-- After a download starts: an offer, never a gate. Shown once; see site.js. -->
+  <aside class="ar-updates" data-updates hidden aria-labelledby="updatesTitle">
+    <button type="button" class="ar-updates-close" data-updates-close aria-label="Close">×</button>
+    <h2 id="updatesTitle">Your download has started</h2>
+    <p>Want help setting it up, and a note when a new version is out? Leave your name and email.</p>
+    <form class="ar-updates-form" novalidate>
+      <div class="ar-field"><label for="upName">Name</label><input id="upName" name="name" maxlength="100" autocomplete="name" required></div>
+      <div class="ar-field"><label for="upEmail">Email</label><input id="upEmail" name="email" type="email" maxlength="200" autocomplete="email" required></div>
+      <div class="ar-trap" aria-hidden="true"><label for="upWebsite">Website</label><input id="upWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="ex-btn ex-btn-solid">Keep me posted</button>
+      <p class="ar-small">Used only to write to you about At Reach, and deleted when you ask. <a href="privacy.html#updates">Privacy</a></p>
+      <p class="ar-updates-status" role="status" aria-live="polite"></p>
+    </form>
+  </aside>
+
   <!-- ─────────────── Hero: what it is, and the two downloads ─────────────── -->
   <section id="top" class="ar-hero" data-site-section data-ground="ivory" aria-labelledby="heroHeading">
     <div class="ar-hero-grid">

@@ -273,6 +273,30 @@ html[data-context="site"][data-js]:not([data-ready]) :is(.ex-top, .ar-hero) { vi
 .ar-feedback .ex-btn { justify-self: start; }
 .ar-feedback-status { margin: 0; min-height: 1.5em; font-size: var(--text-sm); color: var(--color-ink-2); }
 
+/* ── after a download: name and email, if the visitor wants updates ── */
+.ar-updates {
+  position: fixed; z-index: 60; right: var(--space-md); bottom: var(--space-md); width: min(24rem, calc(100vw - 2 * var(--space-md)));
+  display: grid; gap: var(--space-xs); padding: var(--space-md); background: var(--color-paper); color: var(--color-ink);
+  border: 1px solid var(--color-rule-strong); border-radius: calc(var(--radius-surface) * 2); box-shadow: 0 18px 48px rgb(0 0 0 / .18);
+}
+.ar-updates[hidden] { display: none; }
+.ar-updates h2 { margin: 0; padding-right: 2rem; font-size: var(--text-lg); }
+.ar-updates > p { margin: 0; color: var(--color-ink-2); line-height: 1.5; }
+.ar-updates-form { display: grid; gap: var(--space-xs); }
+.ar-updates-form .ex-btn { justify-self: start; }
+.ar-updates-form .ar-small { margin: 0; }
+.ar-updates-status { margin: 0; min-height: 1.2em; font-size: var(--text-sm); color: var(--color-ink-2); }
+.ar-updates-status:empty { display: none; }
+.ar-updates-close {
+  position: absolute; top: var(--space-2xs); right: var(--space-2xs); width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--color-ink-2); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.ar-updates-close:hover { background: var(--color-paper-2); color: var(--color-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .ar-updates:not([hidden]) { animation: ar-updates-in .32s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes ar-updates-in { from { opacity: 0; transform: translateY(12px); } }
+}
+
 /* ── footer ── */
 .ar-foot { gap: var(--space-md); margin-inline: var(--col-x); }
 .ar-foot-brand { display: flex; align-items: center; gap: var(--space-sm); }
