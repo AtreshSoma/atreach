@@ -2,5 +2,8 @@
 window.AT_REACH = {
   "version": "0.4.0",
   "repo": "AtreshSoma/atreach",
-  "analytics": null
+  "analytics": {
+    "url": "https://ruwkaeusdhdqbdwbdlog.supabase.co",
+    "key": "sb_publishable_ld941z6ySUBF4jM_13vqsw_6csL5zp_"
+  }
 };
